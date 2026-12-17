@@ -1,0 +1,324 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "M1",
+  "state": "PARTIAL; integration gate failed, not ready for mobile execution or release",
+  "baseline_commit": "15691f275c45f94f601922e9d44e7a72dfd125f8",
+  "tested_commit": "14c3315bb04c3f62eaf1f54208a22a1910a3e2cd",
+  "tested_tree": "0cb8941f1225a33d1c5f059df793d3448171ea27",
+  "tested_app_tree": "dc1eb56f9f2af5d557ebfe498b2982c12f2d0fa9",
+  "run_id": 50052608818,
+  "run_attempt": 1,
+  "run_conclusion": "failure",
+  "ui": {
+    "kind": "mobile-ui",
+    "commit": "14c3315bb04c3f62eaf1f54208a22a1910a3e2cd",
+    "build": "success",
+    "tests": "success",
+    "prototype": "success",
+    "browser": "success",
+    "test_files": 33,
+    "total": 547,
+    "passed": 547,
+    "failed": 0,
+    "pending": 0,
+    "device_tests": "NOT RUN"
+  },
+  "browser": {
+    "kind": "mobile-browser",
+    "classification": "PASS",
+    "node": "v24.22.3",
+    "browser": "Chrome/158.0.8127.88",
+    "commit": "14c3315bb04c3f62eaf1f54208a22a1910a3e2cd",
+    "fixture": "simulated Bridge; all non-preview requests intercepted",
+    "device_tests": "NOT RUN",
+    "failure": null,
+    "counts": {
+      "PASS": 54,
+      "FAIL": 0
+    },
+    "checks": [
+      {
+        "name": "loopback production preview starts",
+        "status": "PASS"
+      },
+      {
+        "name": "360: mobile mode",
+        "status": "PASS"
+      },
+      {
+        "name": "360: no horizontal document overflow",
+        "status": "PASS"
+      },
+      {
+        "name": "360: six touch-sized labelled buttons",
+        "status": "PASS"
+      },
+      {
+        "name": "360: existing file API binding renders fixture content",
+        "status": "PASS"
+      },
+      {
+        "name": "360: editor visible",
+        "status": "PASS"
+      },
+      {
+        "name": "360: short-viewport navigation reachable",
+        "status": "PASS"
+      },
+      {
+        "name": "360: execution disabled",
+        "status": "PASS"
+      },
+      {
+        "name": "360: existing Git API binding shows fixture branch",
+        "status": "PASS"
+      },
+      {
+        "name": "360: reused session inspector visible",
+        "status": "PASS"
+      },
+      {
+        "name": "360: evidence dossier is visible",
+        "status": "PASS"
+      },
+      {
+        "name": "360: no mobile host mutation attempted",
+        "status": "PASS"
+      },
+      {
+        "name": "360: no fatal browser errors",
+        "status": "PASS"
+      },
+      {
+        "name": "390: mobile mode",
+        "status": "PASS"
+      },
+      {
+        "name": "390: no horizontal document overflow",
+        "status": "PASS"
+      },
+      {
+        "name": "390: six touch-sized labelled buttons",
+        "status": "PASS"
+      },
+      {
+        "name": "390: existing file API binding renders fixture content",
+        "status": "PASS"
+      },
+      {
+        "name": "390: editor visible",
+        "status": "PASS"
+      },
+      {
+        "name": "390: short-viewport navigation reachable",
+        "status": "PASS"
+      },
+      {
+        "name": "390: execution disabled",
+        "status": "PASS"
+      },
+      {
+        "name": "390: existing Git API binding shows fixture branch",
+        "status": "PASS"
+      },
+      {
+        "name": "390: reused session inspector visible",
+        "status": "PASS"
+      },
+      {
+        "name": "390: evidence dossier is visible",
+        "status": "PASS"
+      },
+      {
+        "name": "390: no mobile host mutation attempted",
+        "status": "PASS"
+      },
+      {
+        "name": "390: no fatal browser errors",
+        "status": "PASS"
+      },
+      {
+        "name": "768: mobile mode",
+        "status": "PASS"
+      },
+      {
+        "name": "768: no horizontal document overflow",
+        "status": "PASS"
+      },
+      {
+        "name": "768: six touch-sized labelled buttons",
+        "status": "PASS"
+      },
+      {
+        "name": "768: existing file API binding renders fixture content",
+        "status": "PASS"
+      },
+      {
+        "name": "768: editor visible",
+        "status": "PASS"
+      },
+      {
+        "name": "768: short-viewport navigation reachable",
+        "status": "PASS"
+      },
+      {
+        "name": "768: execution disabled",
+        "status": "PASS"
+      },
+      {
+        "name": "768: existing Git API binding shows fixture branch",
+        "status": "PASS"
+      },
+      {
+        "name": "768: reused session inspector visible",
+        "status": "PASS"
+      },
+      {
+        "name": "768: evidence dossier is visible",
+        "status": "PASS"
+      },
+      {
+        "name": "768: no mobile host mutation attempted",
+        "status": "PASS"
+      },
+      {
+        "name": "768: no fatal browser errors",
+        "status": "PASS"
+      },
+      {
+        "name": "1024: mobile mode",
+        "status": "PASS"
+      },
+      {
+        "name": "1024: no horizontal document overflow",
+        "status": "PASS"
+      },
+      {
+        "name": "1024: six touch-sized labelled buttons",
+        "status": "PASS"
+      },
+      {
+        "name": "1024: existing file API binding renders fixture content",
+        "status": "PASS"
+      },
+      {
+        "name": "1024: editor visible",
+        "status": "PASS"
+      },
+      {
+        "name": "1024: short-viewport navigation reachable",
+        "status": "PASS"
+      },
+      {
+        "name": "1024: execution disabled",
+        "status": "PASS"
+      },
+      {
+        "name": "1024: existing Git API binding shows fixture branch",
+        "status": "PASS"
+      },
+      {
+        "name": "1024: reused session inspector visible",
+        "status": "PASS"
+      },
+      {
+        "name": "1024: evidence dossier is visible",
+        "status": "PASS"
+      },
+      {
+        "name": "1024: no mobile host mutation attempted",
+        "status": "PASS"
+      },
+      {
+        "name": "1024: no fatal browser errors",
+        "status": "PASS"
+      },
+      {
+        "name": "1440: desktop mode preserved",
+        "status": "PASS"
+      },
+      {
+        "name": "1440: existing Chat mode works",
+        "status": "PASS"
+      },
+      {
+        "name": "1440: existing Code mode works",
+        "status": "PASS"
+      },
+      {
+        "name": "1440: mobile toolbar hidden",
+        "status": "PASS"
+      },
+      {
+        "name": "1440: no fatal browser errors",
+        "status": "PASS"
+      }
+    ]
+  },
+  "bridge": {
+    "kind": "mobile-bridge-regression",
+    "commit": "14c3315bb04c3f62eaf1f54208a22a1910a3e2cd",
+    "bridge_revision": "fda42f3f52115df1c8080ecaa84c005ee904af14",
+    "outcome": "failure",
+    "tests": 48,
+    "failures": 6,
+    "errors": 0,
+    "skipped": 0,
+    "classification": "FAIL",
+    "passed": 42,
+    "failures_detail": [
+      {
+        "test": "test_bridge_vertical_slice.py::TestApprovedVerticalSlice::test_approve_executes_and_the_world_shows_it",
+        "observation": "Approved write did not produce expected readback."
+      },
+      {
+        "test": "test_bridge_vertical_slice.py::TestApprovedVerticalSlice::test_the_approval_only_authorizes_the_approved_effect",
+        "observation": "Expected first approved write was absent; later authority assertion not established."
+      },
+      {
+        "test": "test_expanded_workflow.py::TestExpandedWorkflow::test_inspect_plan_fix_verify",
+        "observation": "Sanity test command returned exit_code null and ok false."
+      },
+      {
+        "test": "test_expanded_workflow.py::TestWorkflowFailures::test_stale_approval_cannot_authorize",
+        "observation": "Expected first approved correction was not reflected in file readback."
+      },
+      {
+        "test": "test_expanded_workflow.py::TestWorkflowRepeat::test_core_flow_repeats_cleanly",
+        "observation": "Outcome SUCCEEDED but effect_achieved false; expected fixture file was not produced."
+      },
+      {
+        "test": "test_proposal_vertical_slice.py::TestScenarioAsk::test_ask_end_to_end",
+        "observation": "Expected file absent after approval and SUCCEEDED outcome."
+      }
+    ],
+    "root_cause": "NOT ESTABLISHED. Distinguish runtime/configuration/environment investigation from the unchanged UI and integration code.",
+    "existing_integration_tree_unchanged": "65454c006de82e92b9977ceb536c8800d956ebf3"
+  },
+  "artifacts": [
+    {
+      "id": 17114353930,
+      "name": "mobile-m1-bridge-50052608818",
+      "digest": "sha256:06e0c26984cbfb460c284bac8dd8952aa9224841ec60c17c800f00243c104914",
+      "size_in_bytes": 341,
+      "expires_at": "2026-12-31T12:27:29Z"
+    },
+    {
+      "id": 17114009395,
+      "name": "mobile-m1-ui-50052608818",
+      "digest": "sha256:ee03e2ee0479123efb338fcf53e02c7f6418e0f7a14d20845eb4ce6fbf71c8fe",
+      "size_in_bytes": 94602,
+      "expires_at": "2026-12-31T12:27:29Z"
+    }
+  ],
+  "independently_verified": false,
+  "physical_device_tests": "NOT RUN",
+  "local_node_build_tests": "NOT RUN \u2014 no Node/npm in the iPad session; Crabbox not configured",
+  "scope_limits": [
+    "Chromium width/keyboard-space checks are browser emulation, not physical Android/iPadOS or assistive-technology proof.",
+    "All browser Bridge responses were explicitly intercepted fixtures; no real tool execution was exercised by mobile UI tests.",
+    "Existing Bridge integration tests exercised the real pinned source on ephemeral loopback fixtures, not a production host.",
+    "No test/assertion/policy relaxation, fake successful backend, automatic production approval or upstream source fix was applied.",
+    "M1 is not fully accepted while the Bridge integration gate fails."
+  ]
+}

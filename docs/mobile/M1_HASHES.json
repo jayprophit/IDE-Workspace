@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0.0",
+  "baseline_commit": "15691f275c45f94f601922e9d44e7a72dfd125f8",
+  "tested_code_commit": "14c3315bb04c3f62eaf1f54208a22a1910a3e2cd",
+  "scope": "All changed/new paths versus baseline except this self-excluded manifest; no raw logs/dependencies/build outputs.",
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 5657,
+      "git_blob_sha": "c04d4f7aec26b777c17472d361f316ec66a830b4",
+      "sha256": "53f218efdfbdf1c9443aeea026852f2a3327015f06ee5023a03de0bb5925a267"
+    },
+    {
+      "path": "build.yaml",
+      "bytes": 7174,
+      "git_blob_sha": "c8aee1e2668d1561b774a2d95a411b6235e9178f",
+      "sha256": "e99ce2f6b572fdc2f682ce79e23adbbaad400212de25cf094fc72b920eb19012"
+    },
+    {
+      "path": "docs/mobile/AETHERIUS_MOBILE_AGENT_V1.md",
+      "bytes": 16577,
+      "git_blob_sha": "9630d464173e4e69c3b2ef5beee3e065f3564e3c",
+      "sha256": "69b7a7ec5ebc7acc64ba364389b43b62b90276e804a77ec28e1b96daf32b6251"
+    },
+    {
+      "path": "docs/mobile/IMPLEMENTATION_HANDOFF.md",
+      "bytes": 3902,
+      "git_blob_sha": "bb904f6f150c18ce51c9423da96adbd3c90e3a0d",
+      "sha256": "8d08d7c9db184f1bd5a527dec73de7865331fb07cfa23321cae095bf3ee29397"
+    },
+    {
+      "path": "docs/mobile/M0_CAPABILITIES.json",
+      "bytes": 1786,
+      "git_blob_sha": "4c16bd1b620961ef60c5e3d875048c7d548dd8fe",
+      "sha256": "82fe858f835608be242115e815bd231e63b30376223df446c4babe5680d5136a"
+    },
+    {
+      "path": "docs/mobile/M1_IMPLEMENTATION.md",
+      "bytes": 10856,
+      "git_blob_sha": "a938042cbff60411b191f918e8471de232ea1a72",
+      "sha256": "fbd05e45aa319d9458eded5fad4e3a03dfcbb49b3a3b01e4b5a2f112fedeb00d"
+    },
+    {
+      "path": "docs/mobile/M1_VERIFICATION.md",
+      "bytes": 5958,
+      "git_blob_sha": "6bf29349cb198f0fe3dda54e562ae4fe4c314243",
+      "sha256": "4fd1acbee86ef6ce650b9dc400af0b02287a17f02c1893436e93400da5229384"
+    },
+    {
+      "path": "docs/mobile/MOBILE_AGENT_CAPABILITIES.json",
+      "bytes": 8382,
+      "git_blob_sha": "aa774a129f133be602c28a9cc25312fc18d022fe",
+      "sha256": "9a830052bf232c15169f9470154c46952ff0584e7ae4d0af9a56c121fbcfcf95"
+    },
+    {
+      "path": "docs/mobile/PROTOTYPE_VERIFICATION.md",
+      "bytes": 1171,
+      "git_blob_sha": "bea56a1a64eec5ce17c8672b72affa9abcd3623c",
+      "sha256": "1aac2e0288d4141de78bb06a55cc946851fa9963969b8482c7e6d659be75558d"
+    },
+    {
+      "path": "docs/mobile/README.md",
+      "bytes": 1146,
+      "git_blob_sha": "5e27ba5dbb63006d1493f6d5f42374ab7cd520b2",
+      "sha256": "2282d04dd8cb6b54dd9210f66fdee4270c45f97730a9fcc578c0da695efafdda"
+    },
+    {
+      "path": "docs/mobile/SOURCE_MANIFEST.json",
+      "bytes": 1175,
+      "git_blob_sha": "1f1826dcb64721269d268f76acfa122345ae6e16",
+      "sha256": "82a892b6c8914cd3e42d98a11e0d4706c707b20d32288a0318ca914958677050"
+    },
+    {
+      "path": "docs/mobile/prototype/capability.node.test.mjs",
+      "bytes": 1777,
+      "git_blob_sha": "310902f709dba7cd0d916fa500a4ac7dfef10ea4",
+      "sha256": "df654c9864042483e75a86eca842c7b797ad6aeca509c8a842e3221de559d2fc"
+    },
+    {
+      "path": "docs/mobile/prototype/capability.ts",
+      "bytes": 2421,
+      "git_blob_sha": "9933389b9c2fc96d9ebee38b6d1a78180514bc9f",
+      "sha256": "431ff39e750d1b1d6d8617ed1897e8abe5a1075b8129d9be54c60c12944f8e02"
+    },
+    {
+      "path": "workspace/app/index.html",
+      "bytes": 320,
+      "git_blob_sha": "e0c3df8dd3f6b6b8acc584cab9ce2948ce3956fb",
+      "sha256": "b78af357e1bff416ba48edd414ccbe5887a38102a8126631f66e8cd258bf3bd1"
+    },
+    {
+      "path": "workspace/app/scripts/verify-mobile.mjs",
+      "bytes": 7574,
+      "git_blob_sha": "f685e6fdecf3de2a05338bcbcfc1cfb9fa11890d",
+      "sha256": "4a053ad09eb8cdb30f4c4daea28d14bb9e60e3ca19b7eeb9b4c4fb11167b9916"
+    },
+    {
+      "path": "workspace/app/src/App.tsx",
+      "bytes": 59417,
+      "git_blob_sha": "20b99bf48fd55320a90ccdb0815745e611ed8382",
+      "sha256": "0a7a0d11c0e55f0e3a7689f4ecec0861bbebee56a9da5d20d8e8b76ca20be6f5"
+    },
+    {
+      "path": "workspace/app/src/mobile/MobileFoundation.test.tsx",
+      "bytes": 3595,
+      "git_blob_sha": "bf79c2b837d9a74a98616ac87f362f0d86185fb1",
+      "sha256": "fd182644e50bcee4b794cce34d7f6993578ec7bd5735f34701ed630046dcb716"
+    },
+    {
+      "path": "workspace/app/src/mobile/MobileFoundation.tsx",
+      "bytes": 7582,
+      "git_blob_sha": "46d33d8f00c7484629aa93caa4222680ffc8a103",
+      "sha256": "f337e54cf1873957095564d0ade3fc72f1e9625d54eabbb9c4f9c1ae3f482a10"
+    },
+    {
+      "path": "workspace/app/src/mobile/capability.test.ts",
+      "bytes": 3475,
+      "git_blob_sha": "60f3e49e7305b3e342c64a81e0ccba17b763dfdc",
+      "sha256": "154e458bbdf96f04e0659f4baef80cc9de0d29c0913cf5afcf3cdee4d7bf49fa"
+    },
+    {
+      "path": "workspace/app/src/mobile/capability.ts",
+      "bytes": 6208,
+      "git_blob_sha": "4f4b1e1cf24cb5c56df0707e168df9616d51fe42",
+      "sha256": "60258300d4dd489b18fdd48930817ac32df07bc6c2951fecbedcade3f0278f66"
+    },
+    {
+      "path": "workspace/app/src/mobile/dossier.test.ts",
+      "bytes": 2652,
+      "git_blob_sha": "19e7692ec313b89f5a694cb18da7b966dceb43bd",
+      "sha256": "55d491c3a81f21146221aabc6324930247456afbe1bbfc4d159f3da5bd72ab1b"
+    },
+    {
+      "path": "workspace/app/src/mobile/dossier.ts",
+      "bytes": 3097,
+      "git_blob_sha": "20561902fce1b17f6e6fb4edf5c3e644b7bc8853",
+      "sha256": "cccd6fd770774c6cf45d0466f6c33233fb097debbd8081586ea7ba84e934f193"
+    },
+    {
+      "path": "workspace/app/src/mobile/mobile.css",
+      "bytes": 5365,
+      "git_blob_sha": "2e03c6b5f1ef0e88ed8e88ac066b66f54590fcc8",
+      "sha256": "8bc227fefd9d02237db1eed43507e0f439f08febc65c1e6b89b0c78b05755fbe"
+    },
+    {
+      "path": "workspace/app/src/mobile/mobile.integration.test.tsx",
+      "bytes": 10251,
+      "git_blob_sha": "5ce16f15f1e3f6cebbfe3c498cecab087a51a5ae",
+      "sha256": "e00e0838527087f9bd95a2388311d2fd7319e9a73d306acd60a0918831ffca9e"
+    },
+    {
+      "path": "docs/mobile/M1_CI_EVIDENCE.json",
+      "bytes": 9568,
+      "git_blob_sha": "8e0083f4df05f89b2aa729aa29de91b9885ec21a",
+      "sha256": "c02eb7a9240813d13c2f9bc55546f2ed43055ed8fe004fee2bd59b92c24ecf99"
+    }
+  ]
+}

@@ -75,15 +75,17 @@ dependencies:
 
 status:
   state: PARTIAL
-  last_verified: "2026-10-20"
+  last_verified: "2026-12-17"
   summary: >-
-    Historical desktop evidence below is retained, not a claim about the
-    M1 candidate on this feature branch. Mobile source and tests are added;
-    local Node/build/Vitest/Bridge/Chromium execution is NOT RUN on the iPad.
-    Actual hosted results belong in docs/mobile/M1_VERIFICATION.md. Native
-    adapters, authenticated mobile execution and physical-device tests are
-    NOT IMPLEMENTED / NOT RUN.
+    M1 remains PARTIAL: hosted run 50052608818 at code 14c3315 passed the
+    frontend build, 547/547 Vitest cases across 33 files and 54/54 Chromium
+    fixture checks, but the real pinned Bridge integration ran 42 PASS and
+    6 FAIL (zero skips). It is not an overall green verification or release.
+    Local Node/build/Bridge execution on the iPad and physical-device tests
+    are NOT RUN. Native execution adapters and pairing are NOT IMPLEMENTED.
+    Details: docs/mobile/M1_VERIFICATION.md and M1_CI_EVIDENCE.json.
   evidence:
+    - "2026-12-17 hosted 50052608818 @ 14c3315: build PASS; Vitest 547 PASS/0 FAIL/0 pending; Chromium 54 PASS; Bridge 42 PASS/6 FAIL/0 SKIP; overall FAIL"
     - "npm run build (workspace/app) -> tsc --noEmit clean; vite v6.4.3 built 78 modules in 3.77s"
     - "npm run build produced: index.html, supervisor-ui.html, genesis-ui.html, supervisor-m2.html, client-D6S-fLKS.js (223.82 kB)"
     - "npm test (workspace/app) -> 28 files passed, 466 tests passed, 0 failed, 42.40s"

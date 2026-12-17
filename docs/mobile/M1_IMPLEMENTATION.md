@@ -1,4 +1,4 @@
-# M1 — safe mobile IDE surface (candidate)
+# M1 — safe mobile IDE surface (partial; integration blocked)
 
 ## Ownership and baseline
 
@@ -77,3 +77,8 @@ Read Aetherius-OS `build.yaml` blob `af26c72731d87840ad26d1043c7262d7baf98d0a` a
 3. **M4 remote:** implement and separately review TLS pairing, scoped host identity, expiry/single-use approval digest, replay/mutation rejection, revocation, redaction and OS/workspace isolation before any mobile execution. Resolve relevant Genesis F01–F05 risks; F06 CI assurance is not a sandbox or authorization fix.
 
 No merge, deployment, Phase 4 or automatic execution is included.
+
+
+## Observed outcome
+
+Run 50052608818 at code commit `14c3315bb04c3f62eaf1f54208a22a1910a3e2cd` passed frontend build, all 547 Vitest cases (33 files), the original M0 reference step, and all 54 real Chromium fixture checks. The real Bridge job ran 48 unchanged tests: **42 PASS / 6 FAIL / 0 SKIP**. Read `M1_VERIFICATION.md` and `M1_CI_EVIDENCE.json`; this is not an overall green M1. The six failures concern expected approved effects/test-command execution at an unchanged integration seam. Root cause is not established; no authorization or assertion was bypassed to make them pass. Separate diagnosis/approval is needed before trusting execution or declaring the full milestone complete.

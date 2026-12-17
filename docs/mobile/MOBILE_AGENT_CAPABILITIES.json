@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "product_id": "aetherius-mobile-agent",
   "source_date": "2026-12-17",
-  "lifecycle": "M1_CANDIDATE",
-  "implementation_state": "PARTIAL_CANDIDATE",
+  "lifecycle": "M1_PARTIAL_INTEGRATION_BLOCKED",
+  "implementation_state": "PARTIAL",
   "device_tests": "NOT_RUN",
   "owner_repo": "jayprophit/IDE-Workspace",
   "agent_repo": "jayprophit/Genesis",
@@ -43,8 +43,9 @@
     {
       "id": "mobile.offline",
       "platform": "any",
-      "status": "PARTIAL_CANDIDATE",
-      "has_tool_execution": false
+      "status": "PARTIAL",
+      "has_tool_execution": false,
+      "limitations": "In-memory drafts only; no durable authorized cache or sync queue."
     }
   ],
   "security_release_gates": [
@@ -80,56 +81,73 @@
   ],
   "evidence": {
     "source": "docs/mobile/AETHERIUS_MOBILE_AGENT_V1.md",
-    "code_built": false,
-    "tested": false,
+    "code_built": true,
+    "tested": true,
     "independently_verified": false,
     "local_node_tests": "NOT_RUN",
-    "hosted_ci": "PENDING",
+    "hosted_ci": "FAIL",
     "implementation_notes": "docs/mobile/M1_IMPLEMENTATION.md",
-    "verification": "docs/mobile/M1_VERIFICATION.md"
+    "verification": "docs/mobile/M1_VERIFICATION.md",
+    "frontend_tests": "PASS: 547/547 across 33 files; 54/54 Chromium checks; supplied M0 reference step success",
+    "bridge_tests": "FAIL: 42 PASS, 6 FAIL, 0 SKIP",
+    "tested_commit": "14c3315bb04c3f62eaf1f54208a22a1910a3e2cd",
+    "run_id": 50052608818,
+    "detail": "docs/mobile/M1_CI_EVIDENCE.json"
   },
   "features": [
     {
       "id": "MBL-001",
-      "implementation_state": "PARTIAL_CANDIDATE",
-      "test_state": "PENDING",
+      "implementation_state": "PARTIAL",
+      "test_state": "PASS_UI_AND_FIXTURES_ONLY",
       "device_tests": "NOT_RUN",
-      "scope": "Read-only existing session/runtime inspection; mobile chat/resume pending."
+      "scope": "Read-only existing session/runtime inspection; mobile chat/resume pending.",
+      "host_integration_gate": "FAIL",
+      "independently_verified": false
     },
     {
       "id": "MBL-002",
-      "implementation_state": "PARTIAL_CANDIDATE",
-      "test_state": "PENDING",
+      "implementation_state": "PARTIAL",
+      "test_state": "PASS_UI_AND_FIXTURES_ONLY",
       "device_tests": "NOT_RUN",
-      "scope": "Existing Bridge file reads; bounded explicit local document import, in-memory editor and before/draft preview; no host writes."
+      "scope": "Existing Bridge file reads; bounded explicit local document import, in-memory editor and before/draft preview; no host writes.",
+      "host_integration_gate": "FAIL",
+      "independently_verified": false
     },
     {
       "id": "MBL-003",
-      "implementation_state": "PARTIAL_CANDIDATE",
-      "test_state": "PENDING",
+      "implementation_state": "PARTIAL",
+      "test_state": "PASS_UI_AND_FIXTURES_ONLY",
       "device_tests": "NOT_RUN",
-      "scope": "Versioned snapshot decoder and diagnostics; secure host handshake not exposed."
+      "scope": "Versioned snapshot decoder and diagnostics; secure host handshake not exposed.",
+      "host_integration_gate": "FAIL",
+      "independently_verified": false
     },
     {
       "id": "MBL-004",
-      "implementation_state": "PARTIAL_CANDIDATE",
-      "test_state": "PENDING",
+      "implementation_state": "PARTIAL",
+      "test_state": "PASS_UI_AND_FIXTURES_ONLY",
       "device_tests": "NOT_RUN",
-      "scope": "Explicit diagnostic target selection only; execution routing not implemented."
+      "scope": "Explicit diagnostic target selection only; execution routing not implemented.",
+      "host_integration_gate": "FAIL",
+      "independently_verified": false
     },
     {
       "id": "MBL-005",
-      "implementation_state": "PARTIAL_CANDIDATE",
-      "test_state": "PENDING",
+      "implementation_state": "PARTIAL",
+      "test_state": "PASS_UI_AND_FIXTURES_ONLY",
       "device_tests": "NOT_RUN",
-      "scope": "Read-only history/unsupported console; no mobile execution, cancellation or approval path."
+      "scope": "Read-only history/unsupported console; no mobile execution, cancellation or approval path.",
+      "host_integration_gate": "FAIL",
+      "independently_verified": false
     },
     {
       "id": "MBL-006",
-      "implementation_state": "PARTIAL_CANDIDATE",
-      "test_state": "PENDING",
+      "implementation_state": "PARTIAL",
+      "test_state": "PASS_UI_AND_FIXTURES_ONLY",
       "device_tests": "NOT_RUN",
-      "scope": "Existing source-backed Git status only; stage/commit/push/PR/Working Copy adapters pending."
+      "scope": "Existing source-backed Git status only; stage/commit/push/PR/Working Copy adapters pending.",
+      "host_integration_gate": "FAIL",
+      "independently_verified": false
     },
     {
       "id": "MBL-007",
@@ -140,10 +158,12 @@
     },
     {
       "id": "MBL-008",
-      "implementation_state": "PARTIAL_CANDIDATE",
-      "test_state": "PENDING",
+      "implementation_state": "PARTIAL",
+      "test_state": "PASS_UI_AND_FIXTURES_ONLY",
       "device_tests": "NOT_RUN",
-      "scope": "Manual evidence dossier and review-ready gates; never independent attestation or host authority."
+      "scope": "Manual evidence dossier and review-ready gates; never independent attestation or host authority.",
+      "host_integration_gate": "FAIL",
+      "independently_verified": false
     },
     {
       "id": "MBL-009",
@@ -229,5 +249,6 @@
       "device_tests": "NOT_RUN",
       "scope": "Proposed in the supplied architecture; no M1 implementation claimed."
     }
-  ]
+  ],
+  "verification_state": "FRONTEND_PASS_BRIDGE_FAIL"
 }
