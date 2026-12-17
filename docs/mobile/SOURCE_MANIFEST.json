@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "origin": "owner-supplied Aetherius_Mobile_Agent_Foundation_2026-12-17.zip",
+  "files": [
+    {
+      "path": "AETHERIUS_MOBILE_AGENT_V1.md",
+      "bytes": 16577,
+      "sha256": "69b7a7ec5ebc7acc64ba364389b43b62b90276e804a77ec28e1b96daf32b6251"
+    },
+    {
+      "path": "IMPLEMENTATION_HANDOFF.md",
+      "bytes": 3902,
+      "sha256": "8d08d7c9db184f1bd5a527dec73de7865331fb07cfa23321cae095bf3ee29397"
+    },
+    {
+      "path": "MOBILE_AGENT_CAPABILITIES.json",
+      "bytes": 1786,
+      "sha256": "82fe858f835608be242115e815bd231e63b30376223df446c4babe5680d5136a"
+    },
+    {
+      "path": "PROTOTYPE_VERIFICATION.md",
+      "bytes": 1171,
+      "sha256": "1aac2e0288d4141de78bb06a55cc946851fa9963969b8482c7e6d659be75558d"
+    },
+    {
+      "path": "prototype/capability.node.test.mjs",
+      "bytes": 1777,
+      "sha256": "df654c9864042483e75a86eca842c7b797ad6aeca509c8a842e3221de559d2fc"
+    },
+    {
+      "path": "prototype/capability.ts",
+      "bytes": 2421,
+      "sha256": "431ff39e750d1b1d6d8617ed1897e8abe5a1075b8129d9be54c60c12944f8e02"
+    }
+  ],
+  "original_capability_manifest_preserved_as": "M0_CAPABILITIES.json"
+}

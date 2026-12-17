@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "product_id": "aetherius-mobile-agent",
+  "source_date": "2026-12-17",
+  "lifecycle": "PROPOSED",
+  "implementation_state": "NOT_IMPLEMENTED",
+  "device_tests": "NOT_RUN",
+  "owner_repo": "jayprophit/IDE-Workspace",
+  "agent_repo": "jayprophit/Genesis",
+  "runtime_repo": "jayprophit/Agent-Bridge",
+  "governance_repo": "jayprophit/Aetherius-OS",
+  "development_branch_policy": "feature branch; no default-branch merge without explicit approval",
+  "execution_adapters": [
+    {"id":"mobile.local.android-app","platform":"android","status":"PROPOSED","termux_required":false},
+    {"id":"mobile.local.termux","platform":"android","status":"PROPOSED","termux_required":true,"opt_in":true},
+    {"id":"mobile.local.ios","platform":"ios-ipados","status":"PROPOSED","termux_required":false},
+    {"id":"mobile.remote.bridge","platform":"any","status":"PROPOSED","requires_authenticated_pairing":true},
+    {"id":"mobile.offline","platform":"any","status":"PROPOSED","has_tool_execution":false}
+  ],
+  "security_release_gates": [
+    "authenticated_capability-scoped_execution",
+    "host-enforced_per-action_approval_and_argument_integrity",
+    "workspace_isolation_and_hardlink_policy",
+    "bounded_parser_calculator_and_command_resources",
+    "redacted_audit_and_error_handling",
+    "device_permission_and_revocation_tests",
+    "real_android_and_ipados_evidence"
+  ],
+  "feature_ids": ["MBL-001","MBL-002","MBL-003","MBL-004","MBL-005","MBL-006","MBL-007","MBL-008","MBL-009","MBL-010","MBL-011","MBL-012","MBL-013","MBL-014","MBL-015","MBL-016","MBL-017","MBL-018","MBL-019","MBL-020"],
+  "evidence": {
+    "source": "docs/mobile/AETHERIUS_MOBILE_AGENT_V1.md",
+    "code_built": false,
+    "tested": false,
+    "independently_verified": false
+  }
+}

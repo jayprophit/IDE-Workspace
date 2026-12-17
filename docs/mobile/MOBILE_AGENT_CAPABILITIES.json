@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0.0",
+  "product_id": "aetherius-mobile-agent",
+  "source_date": "2026-12-17",
+  "lifecycle": "M1_CANDIDATE",
+  "implementation_state": "PARTIAL_CANDIDATE",
+  "device_tests": "NOT_RUN",
+  "owner_repo": "jayprophit/IDE-Workspace",
+  "agent_repo": "jayprophit/Genesis",
+  "runtime_repo": "jayprophit/Agent-Bridge",
+  "governance_repo": "jayprophit/Aetherius-OS",
+  "development_branch_policy": "feature branch; no default-branch merge without explicit approval",
+  "execution_adapters": [
+    {
+      "id": "mobile.local.android-app",
+      "platform": "android",
+      "status": "NOT_IMPLEMENTED",
+      "termux_required": false,
+      "has_tool_execution": false
+    },
+    {
+      "id": "mobile.local.termux",
+      "platform": "android",
+      "status": "NOT_IMPLEMENTED",
+      "termux_required": true,
+      "opt_in": true,
+      "has_tool_execution": false
+    },
+    {
+      "id": "mobile.local.ios",
+      "platform": "ios-ipados",
+      "status": "NOT_IMPLEMENTED",
+      "termux_required": false,
+      "has_tool_execution": false
+    },
+    {
+      "id": "mobile.remote.bridge",
+      "platform": "any",
+      "status": "NOT_IMPLEMENTED",
+      "requires_authenticated_pairing": true,
+      "has_tool_execution": false
+    },
+    {
+      "id": "mobile.offline",
+      "platform": "any",
+      "status": "PARTIAL_CANDIDATE",
+      "has_tool_execution": false
+    }
+  ],
+  "security_release_gates": [
+    "authenticated_capability-scoped_execution",
+    "host-enforced_per-action_approval_and_argument_integrity",
+    "workspace_isolation_and_hardlink_policy",
+    "bounded_parser_calculator_and_command_resources",
+    "redacted_audit_and_error_handling",
+    "device_permission_and_revocation_tests",
+    "real_android_and_ipados_evidence"
+  ],
+  "feature_ids": [
+    "MBL-001",
+    "MBL-002",
+    "MBL-003",
+    "MBL-004",
+    "MBL-005",
+    "MBL-006",
+    "MBL-007",
+    "MBL-008",
+    "MBL-009",
+    "MBL-010",
+    "MBL-011",
+    "MBL-012",
+    "MBL-013",
+    "MBL-014",
+    "MBL-015",
+    "MBL-016",
+    "MBL-017",
+    "MBL-018",
+    "MBL-019",
+    "MBL-020"
+  ],
+  "evidence": {
+    "source": "docs/mobile/AETHERIUS_MOBILE_AGENT_V1.md",
+    "code_built": false,
+    "tested": false,
+    "independently_verified": false,
+    "local_node_tests": "NOT_RUN",
+    "hosted_ci": "PENDING",
+    "implementation_notes": "docs/mobile/M1_IMPLEMENTATION.md",
+    "verification": "docs/mobile/M1_VERIFICATION.md"
+  },
+  "features": [
+    {
+      "id": "MBL-001",
+      "implementation_state": "PARTIAL_CANDIDATE",
+      "test_state": "PENDING",
+      "device_tests": "NOT_RUN",
+      "scope": "Read-only existing session/runtime inspection; mobile chat/resume pending."
+    },
+    {
+      "id": "MBL-002",
+      "implementation_state": "PARTIAL_CANDIDATE",
+      "test_state": "PENDING",
+      "device_tests": "NOT_RUN",
+      "scope": "Existing Bridge file reads; bounded explicit local document import, in-memory editor and before/draft preview; no host writes."
+    },
+    {
+      "id": "MBL-003",
+      "implementation_state": "PARTIAL_CANDIDATE",
+      "test_state": "PENDING",
+      "device_tests": "NOT_RUN",
+      "scope": "Versioned snapshot decoder and diagnostics; secure host handshake not exposed."
+    },
+    {
+      "id": "MBL-004",
+      "implementation_state": "PARTIAL_CANDIDATE",
+      "test_state": "PENDING",
+      "device_tests": "NOT_RUN",
+      "scope": "Explicit diagnostic target selection only; execution routing not implemented."
+    },
+    {
+      "id": "MBL-005",
+      "implementation_state": "PARTIAL_CANDIDATE",
+      "test_state": "PENDING",
+      "device_tests": "NOT_RUN",
+      "scope": "Read-only history/unsupported console; no mobile execution, cancellation or approval path."
+    },
+    {
+      "id": "MBL-006",
+      "implementation_state": "PARTIAL_CANDIDATE",
+      "test_state": "PENDING",
+      "device_tests": "NOT_RUN",
+      "scope": "Existing source-backed Git status only; stage/commit/push/PR/Working Copy adapters pending."
+    },
+    {
+      "id": "MBL-007",
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_state": "NOT_RUN",
+      "device_tests": "NOT_RUN",
+      "scope": "Proposed in the supplied architecture; no M1 implementation claimed."
+    },
+    {
+      "id": "MBL-008",
+      "implementation_state": "PARTIAL_CANDIDATE",
+      "test_state": "PENDING",
+      "device_tests": "NOT_RUN",
+      "scope": "Manual evidence dossier and review-ready gates; never independent attestation or host authority."
+    },
+    {
+      "id": "MBL-009",
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_state": "NOT_RUN",
+      "device_tests": "NOT_RUN",
+      "scope": "Proposed in the supplied architecture; no M1 implementation claimed."
+    },
+    {
+      "id": "MBL-010",
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_state": "NOT_RUN",
+      "device_tests": "NOT_RUN",
+      "scope": "Proposed in the supplied architecture; no M1 implementation claimed."
+    },
+    {
+      "id": "MBL-011",
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_state": "NOT_RUN",
+      "device_tests": "NOT_RUN",
+      "scope": "Proposed in the supplied architecture; no M1 implementation claimed."
+    },
+    {
+      "id": "MBL-012",
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_state": "NOT_RUN",
+      "device_tests": "NOT_RUN",
+      "scope": "Proposed in the supplied architecture; no M1 implementation claimed."
+    },
+    {
+      "id": "MBL-013",
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_state": "NOT_RUN",
+      "device_tests": "NOT_RUN",
+      "scope": "Proposed in the supplied architecture; no M1 implementation claimed."
+    },
+    {
+      "id": "MBL-014",
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_state": "NOT_RUN",
+      "device_tests": "NOT_RUN",
+      "scope": "Proposed in the supplied architecture; no M1 implementation claimed."
+    },
+    {
+      "id": "MBL-015",
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_state": "NOT_RUN",
+      "device_tests": "NOT_RUN",
+      "scope": "Proposed in the supplied architecture; no M1 implementation claimed."
+    },
+    {
+      "id": "MBL-016",
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_state": "NOT_RUN",
+      "device_tests": "NOT_RUN",
+      "scope": "Proposed in the supplied architecture; no M1 implementation claimed."
+    },
+    {
+      "id": "MBL-017",
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_state": "NOT_RUN",
+      "device_tests": "NOT_RUN",
+      "scope": "Proposed in the supplied architecture; no M1 implementation claimed."
+    },
+    {
+      "id": "MBL-018",
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_state": "NOT_RUN",
+      "device_tests": "NOT_RUN",
+      "scope": "Proposed in the supplied architecture; no M1 implementation claimed."
+    },
+    {
+      "id": "MBL-019",
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_state": "NOT_RUN",
+      "device_tests": "NOT_RUN",
+      "scope": "Proposed in the supplied architecture; no M1 implementation claimed."
+    },
+    {
+      "id": "MBL-020",
+      "implementation_state": "NOT_IMPLEMENTED",
+      "test_state": "NOT_RUN",
+      "device_tests": "NOT_RUN",
+      "scope": "Proposed in the supplied architecture; no M1 implementation claimed."
+    }
+  ]
+}

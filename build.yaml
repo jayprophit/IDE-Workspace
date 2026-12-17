@@ -18,7 +18,7 @@ project:
     front end under workspace/app, with a Python integration layer that
     exercises the bridge under workspace/integration.
   repository: true
-  branch: master
+  branch: feature/mobile-agent-foundation
   languages: [typescript, python, shell]
 
 toolchain:
@@ -26,7 +26,7 @@ toolchain:
   package_manager: npm
   requirements:
     - name: node
-      version: ">=18"
+      version: ">=22"
       required: true
       purpose: Vite build, Vitest test runner
     - name: npm
@@ -70,16 +70,19 @@ commands:
     timeout_minutes: 0
 
 dependencies:
-  projects: [genesis, agent-bridge, aetherius-os]
+  projects: [genesis, agent-bridge, mat]
   external: []
 
 status:
-  state: VERIFIED
+  state: PARTIAL
   last_verified: "2026-10-20"
   summary: >-
-    The front end typechecks, builds and passes its whole test suite: 466
-    tests across 28 files, 42 seconds. The Python bridge layer under
-    workspace/integration was not exercised in this pass.
+    Historical desktop evidence below is retained, not a claim about the
+    M1 candidate on this feature branch. Mobile source and tests are added;
+    local Node/build/Vitest/Bridge/Chromium execution is NOT RUN on the iPad.
+    Actual hosted results belong in docs/mobile/M1_VERIFICATION.md. Native
+    adapters, authenticated mobile execution and physical-device tests are
+    NOT IMPLEMENTED / NOT RUN.
   evidence:
     - "npm run build (workspace/app) -> tsc --noEmit clean; vite v6.4.3 built 78 modules in 3.77s"
     - "npm run build produced: index.html, supervisor-ui.html, genesis-ui.html, supervisor-m2.html, client-D6S-fLKS.js (223.82 kB)"
@@ -160,3 +163,14 @@ notes:
     2026-10-20. The branch unit/supervisor-dashboard-ui remains in the
     repository and on the remote, so its history is intact; the runtime
     binding it carried is already here in a more developed form.
+
+  - >-
+    M1 mobile is a partial responsive web slice, not a native app or execution
+    gateway. See docs/mobile/MOBILE_AGENT_CAPABILITIES.json and
+    docs/mobile/M1_VERIFICATION.md. The schema's historical issue records
+    above are preserved; they were not all reverified by this mobile work.
+  - >-
+    Node requirement now matches package.json (>=22; CI uses Node24).
+    Declared project relationships match the observed Aetherius-OS build
+    registry: IDE is independently usable; governance is not a runtime
+    dependency. No new MAT integration or upstream registry write is claimed.

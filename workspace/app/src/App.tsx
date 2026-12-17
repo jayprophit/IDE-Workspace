@@ -1,3 +1,5 @@
+import { MobileFoundation, type MobileSurface } from './mobile/MobileFoundation';
+import { MOBILE_EXECUTION_REASON } from './mobile/capability';
 import { useEffect, useRef, useState } from 'react';
 import type { ThemeId, WorkspaceMode } from './types';
 import { fetchBridgeStatus, type BridgeStatus, type BridgeRuntime, bridgeBase, createTerminalSession, execTerminal, fetchTerminalSession, type TerminalEntryView, listWorkspace, readWorkspaceFile, writeWorkspaceFile, searchWorkspace, gitWorkspace, createWorkspaceEntry, deleteWorkspaceEntry, renameWorkspaceEntry, type WorkspaceEntry } from './bridge';
@@ -233,6 +235,14 @@ export default function App() {
     return () => window.removeEventListener('resize', onResize);
   }, []);
   const viewport = classifyViewport(viewportWidth);
+  const [mobileRequested, setMobileRequested] = useState(() => new URLSearchParams(window.location.search).get('mobile') === '1');
+  const mobileView = mobileRequested || viewportWidth <= 760;
+  const [mobileSurface, setMobileSurface] = useState<MobileSurface>('project');
+  const mobileInspector = mobileView && mobileSurface === 'sessions';
+  useEffect(() => {
+    if (mobileView) document.querySelector('[data-testid="shell-root"]')?.scrollTo?.({ top: 0 });
+  }, [mobileView, mobileSurface]);
+  const mobileWriteReason = 'Mobile host writes are not implemented. Review and export a local draft instead; no host request was sent.';
   const overlaySidebar = sidebarOverlays(viewport);
   const closeDrawer = () => {
     setDrawerOpen(false);
@@ -423,6 +433,9 @@ export default function App() {
   const [wsError, setWsError] = useState('');
   const [openFile, setOpenFile] = useState('');
   const [editorText, setEditorText] = useState('');
+  const [originalText, setOriginalText] = useState('');
+  const [localDraft, setLocalDraft] = useState(false);
+  const editorRevision = useRef(0);
   const [saveNote, setSaveNote] = useState('');
   const [searchPat, setSearchPat] = useState('');
   const [searchHits, setSearchHits] = useState<{ path: string; line: number; preview: string }[]>([]);
@@ -492,18 +505,24 @@ export default function App() {
     }
   };
   const openWsFile = async (root: string, path: string) => {
+    if (mobileView && editorText !== originalText && !window.confirm('Discard unsaved editor changes? Export first if needed.')) return;
+    const revision = ++editorRevision.current;
     setWsError('');
     setSaveNote('');
     try {
       const res = await readWorkspaceFile(bridgeBase(), root, path);
       if (!res.ok) throw new Error(res.error || 'read failed');
+      if (mobileView && revision !== editorRevision.current) throw new Error('Editor changed while reading; nothing was replaced.');
       setOpenFile(path);
       setEditorText(res.content ?? '');
+      setOriginalText(res.content ?? '');
+      setLocalDraft(false);
     } catch (e: unknown) {
       setWsError(e instanceof Error ? e.message : String(e));
     }
   };
   const saveWsFile = async () => {
+    if (mobileView || localDraft) { setSaveNote(mobileWriteReason); return; }
     if (!openFile) return;
     setSaveNote('');
     try {
@@ -532,6 +551,7 @@ export default function App() {
     }
   };
   const createEntry = async () => {
+    if (mobileView) { setWsError(mobileWriteReason); return; }
     if (!newEntryName.trim()) return;
     setWsError('');
     try {
@@ -546,6 +566,7 @@ export default function App() {
     }
   };
   const deleteEntry = async (path: string) => {
+    if (mobileView) { setWsError(mobileWriteReason); return; }
     if (!confirm(`Delete ${path}?`)) return;
     setWsError('');
     try {
@@ -561,6 +582,7 @@ export default function App() {
     }
   };
   const renameEntry = async (oldPath: string) => {
+    if (mobileView) { setWsError(mobileWriteReason); return; }
     const oldName = oldPath.split('/').pop() || '';
     const newName = prompt('Rename to:', oldName);
     if (!newName || newName === oldName) return;
@@ -577,6 +599,8 @@ export default function App() {
     }
   };
   useEffect(() => {
+    // M1 does not auto-create host sessions in a mobile view. Desktop behavior is unchanged.
+    if (mobileView) return;
     let cancelled = false;
     createTerminalSession(bridgeBase())
       .then((s) => {
@@ -593,6 +617,7 @@ export default function App() {
     };
   }, []);
   const termSend = async (origin: 'user' | 'agent') => {
+    if (mobileView) { setTermError(MOBILE_EXECUTION_REASON); return; }
     const command = termInput.trim();
     if (!command || !termId || termBusy) return;
     setTermBusy(true);
@@ -609,6 +634,27 @@ export default function App() {
     }
   };
 
+  const exportDraft = () => {
+    if (!openFile) return;
+    const url = URL.createObjectURL(new Blob([editorText], { type: 'text/plain;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = (openFile.split('/').pop() || 'draft.txt').replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 120);
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  const importLocalDraft = async (file: File) => {
+    if (file.size > 1048576) throw new Error('Document exceeds the 1 MiB import limit.');
+    if (editorText !== originalText && !window.confirm('Discard the current unsaved editor changes? Export them first if needed.')) return;
+    const revision = ++editorRevision.current;
+    const text = await file.text();
+    if (revision !== editorRevision.current) throw new Error('Editor changed while importing; nothing was replaced.');
+    if (text.includes('\0')) throw new Error('Binary documents are not supported.');
+    setOpenFile(`draft/${file.name.replace(/[\\/\x00-\x1f]/g, '_').slice(0, 120) || 'document.txt'}`);
+    setEditorText(text); setOriginalText(text); setLocalDraft(true); setSaveNote('In-memory draft only; no host file was changed.');
+    setMobileSurface('editor');
+  };
+
   const send = () => {
     const text = draft.trim();
     if (!text) return;
@@ -620,7 +666,7 @@ export default function App() {
   };
 
   return (
-    <div className="shell" data-theme={theme} data-testid="shell-root" data-viewport={viewport}>
+    <div className="shell" data-theme={theme} data-testid="shell-root" data-viewport={viewport} data-mobile-view={mobileView} data-mobile-surface={mobileSurface}>
       <header className="topbar" data-testid="top-header">
         <div className="brand">
           <span className="brand-mark" aria-hidden>◈</span>
@@ -646,12 +692,20 @@ export default function App() {
         </nav>
 
         <div className="top-actions">
+          <button className="btn" data-testid="mobile-mode" disabled={viewportWidth <= 760} aria-pressed={mobileView} onClick={() => setMobileRequested(v => !v)}>{mobileRequested && viewportWidth > 760 ? 'Desktop layout' : 'Mobile layout'}</button>
           <span className="pill" data-testid="model-pill">model: {status.model}</span>
           <button className="btn" data-testid="settings-btn" onClick={() => setSettingsOpen((s) => !s)}>
             Settings
           </button>
         </div>
       </header>
+
+      <div className="mobile-foundation" hidden={!mobileView}>
+        <MobileFoundation surface={mobileSurface} onSurfaceChange={setMobileSurface}
+          connected={bridge.connected} connectionError={bridge.error} gitInfo={gitInfo} onRefreshGit={() => void refreshGit()}
+          originalText={originalText} editorText={editorText} selectedFile={openFile}
+          onImportFile={importLocalDraft} onExportDraft={exportDraft} />
+      </div>
 
       <div className="main">
         <aside className="sidebar" data-testid="left-nav" aria-label="Primary">
@@ -672,7 +726,7 @@ export default function App() {
         <section className="workspace" data-testid="center-workspace" aria-label="Universal workspace">
           <div className="card workspace-head">
             <strong data-testid="workspace-title">
-              {mode === 'chat' ? 'Universal Workspace - Chat mode' : 'Universal Workspace - Code mode'}
+              {mobileView ? `Mobile workspace · ${mobileSurface}` : mode === 'chat' ? 'Universal Workspace - Chat mode' : 'Universal Workspace - Code mode'}
             </strong>
             <span className="pill">mode: {mode}</span>
             <span className="pill" data-testid="active-preset" title="Workspace arrangement preset (presentation only)">
@@ -681,7 +735,7 @@ export default function App() {
           </div>
 
           <div className="card workspace-body" data-testid="workspace-body">
-            {mode === 'chat' ? (
+            {mode === 'chat' && !mobileView ? (
               <div>
                 <div className="chat-log" data-testid="chat-log">
                   {messages.map((m, i) => (
@@ -715,7 +769,7 @@ export default function App() {
                       style={{ flex: 1 }}
                     />
                     <button className="btn" data-testid="explorer-list" onClick={() => void refreshExplorer(wsRoot, '')}>Browse</button>
-                    <button className="btn" data-testid="new-entry-btn" onClick={() => setShowNewEntry(!showNewEntry)}>+ New</button>
+                    <button className="btn" data-testid="new-entry-btn" disabled={mobileView} title={mobileView ? mobileWriteReason : undefined} onClick={() => setShowNewEntry(!showNewEntry)}>+ New</button>
                   </div>
                   {showNewEntry && (
                     <div style={{ display: 'flex', gap: 6, marginBottom: 6, alignItems: 'center' }}>
@@ -736,7 +790,7 @@ export default function App() {
                         />
                         Folder
                       </label>
-                      <button className="btn primary" data-testid="create-entry" onClick={() => void createEntry()}>Create</button>
+                      <button className="btn primary" data-testid="create-entry" disabled={mobileView} onClick={() => void createEntry()}>Create</button>
                       <button className="btn" data-testid="cancel-entry" onClick={() => { setShowNewEntry(false); setNewEntryName(''); }}>Cancel</button>
                     </div>
                   )}
@@ -758,6 +812,7 @@ export default function App() {
                       </button>
                       <button
                         data-testid={`rename-${e.name}`}
+                        disabled={mobileView}
                         onClick={() => void renameEntry(rel)}
                         title="Rename"
                         style={{ fontSize: 10, padding: '2px 4px', marginLeft: 2 }}
@@ -766,6 +821,7 @@ export default function App() {
                       </button>
                       <button
                         data-testid={`delete-${e.name}`}
+                        disabled={mobileView}
                         onClick={() => void deleteEntry(rel)}
                         title="Delete"
                         style={{ fontSize: 10, padding: '2px 4px', color: 'red' }}
@@ -800,7 +856,7 @@ export default function App() {
                   <textarea
                     data-testid="code-view"
                     value={openFile ? editorText : NO_FILE_TEXT}
-                    onChange={(e) => { setEditorText(e.target.value); }}
+                    onChange={(e) => { editorRevision.current++; setEditorText(e.target.value); }}
                     readOnly={!openFile}
                     rows={18}
                     style={{ width: '100%' }}
@@ -808,7 +864,7 @@ export default function App() {
                   />
                   {openFile && (
                     <div style={{ display: 'flex', gap: 6, marginTop: 6, alignItems: 'center' }}>
-                      <button className="btn primary" data-testid="editor-save" onClick={() => void saveWsFile()}>Save</button>
+                      <button className="btn primary" data-testid="editor-save" disabled={mobileView || localDraft} title={mobileView || localDraft ? mobileWriteReason : undefined} onClick={() => void saveWsFile()}>Save</button>
                       {saveNote && <span data-testid="save-note">{saveNote}</span>}
                     </div>
                   )}
@@ -866,8 +922,8 @@ export default function App() {
                   <span> </span>
                   <code>{h.command}</code>
                   <span data-testid={`term-exit-${i}`}> [exit {h.exit_code === null || h.exit_code === undefined ? '?' : h.exit_code}]</span>
-                  {h.stdout && <pre data-testid={`term-out-${i}`}>{h.stdout}</pre>}
-                  {h.stderr && <pre data-testid={`term-err-${i}`}>{h.stderr}</pre>}
+                  {h.stdout && <pre data-testid={`term-out-${i}`}>{mobileView ? h.stdout.slice(0, 32768) : h.stdout}</pre>}
+                  {h.stderr && <pre data-testid={`term-err-${i}`}>{mobileView ? h.stderr.slice(0, 32768) : h.stderr}</pre>}
                 </div>
               ))}
             </div>
@@ -881,8 +937,8 @@ export default function App() {
                 placeholder="Run a policy-gated command…"
                 aria-label="Terminal command"
               />
-              <button className="btn primary" data-testid="terminal-send" onClick={() => void termSend('user')} disabled={termBusy || !termId}>Send</button>
-              <button className="btn" data-testid="terminal-send-agent" onClick={() => void termSend('agent')} disabled={termBusy || !termId}>Run as agent</button>
+              <button className="btn primary" data-testid="terminal-send" onClick={() => void termSend('user')} disabled={mobileView || termBusy || !termId}>Send</button>
+              <button className="btn" data-testid="terminal-send-agent" onClick={() => void termSend('agent')} disabled={mobileView || termBusy || !termId}>Run as agent</button>
             </div>
           </div>
           </section>
@@ -904,10 +960,12 @@ export default function App() {
           className={`ai-panel ${aiOpen ? '' : 'collapsed'}${sidebarFocused ? ' focused' : ''}${overlaySidebar ? ' overlay' : ''}`}
           data-testid="right-sidebar"
           data-focused={sidebarFocused ? 'true' : 'false'}
-          data-overlay={overlaySidebar ? (drawerOpen ? 'open' : 'closed') : 'none'}
+          data-overlay={mobileInspector ? 'none' : overlaySidebar ? (drawerOpen ? 'open' : 'closed') : 'none'}
           aria-label="Right contextual workspace"
           style={
-            overlaySidebar
+            mobileInspector
+              ? { display: 'flex' }
+              : overlaySidebar
               ? { display: drawerOpen ? 'flex' : 'none' }
               : sidebarWidth
                 ? { width: sidebarWidth }
@@ -1005,7 +1063,7 @@ export default function App() {
             data-testid="sidebar-panel-agent"
             role="tabpanel"
             aria-label="Agent panel"
-            style={{ display: sidebarTab === 'agent' && openPanels.includes('agent') && !detached.includes('agent') ? 'flex' : 'none', flexDirection: 'column', gap: 10, width: '100%' }}
+            style={{ display: !mobileInspector && sidebarTab === 'agent' && openPanels.includes('agent') && !detached.includes('agent') ? 'flex' : 'none', flexDirection: 'column', gap: 10, width: '100%' }}
           >
             <div className="card" style={{ padding: 10 }}>
               <div className="status-row"><span className="k">genesis</span><span className="v" data-testid="genesis-ref">{genesisRef(live)}</span></div>
@@ -1050,7 +1108,7 @@ export default function App() {
             data-testid="sidebar-panel-inspector"
             role="tabpanel"
             aria-label="Inspector panel"
-            style={{ display: sidebarTab === 'inspector' && openPanels.includes('inspector') && !detached.includes('inspector') ? 'flex' : 'none', flexDirection: 'column', gap: 10, width: '100%' }}
+            style={{ display: mobileInspector || (sidebarTab === 'inspector' && openPanels.includes('inspector') && !detached.includes('inspector')) ? 'flex' : 'none', flexDirection: 'column', gap: 10, width: '100%' }}
           >
             <div className="card" style={{ padding: 10 }}>
               <div style={{ fontWeight: 700, marginBottom: 6 }}>Inspector</div>
@@ -1064,7 +1122,7 @@ export default function App() {
               Bridge. It exists because the inspector could previously only
               display approvals it could never answer.
             */}
-            {bridge.connected && (
+            {bridge.connected && !mobileView && (
               <div className="card" style={{ padding: 10 }}>
                 <GenesisTaskBar baseUrl={bridge.baseUrl} workspace={wsRoot || 'C:/'} />
               </div>
