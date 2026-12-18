@@ -1,0 +1,62 @@
+name: Mobile M1B read-only Bridge investigation
+
+on:
+  push:
+    branches: [investigation/mobile-m1b-bridge]
+    paths:
+      - '.github/workflows/mobile-m1b-investigation.yml'
+      - 'diagnostics/mobile-m1b/run.py'
+      - 'diagnostics/mobile-m1b/sitecustomize.py'
+
+permissions:
+  contents: read
+
+jobs:
+  investigate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      AGENT_BRIDGE_ROOT: ${{ github.workspace }}/.ci/agent-bridge
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: jayprophit/IDE-Workspace
+          ref: 15691f275c45f94f601922e9d44e7a72dfd125f8
+          path: .ci/ide-baseline
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: jayprophit/IDE-Workspace
+          ref: 14c3315bb04c3f62eaf1f54208a22a1910a3e2cd
+          path: .ci/ide-m1
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: jayprophit/Agent-Bridge
+          ref: fda42f3f52115df1c8080ecaa84c005ee904af14
+          path: .ci/agent-bridge
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.16'
+      - name: exact dependency versions observed in M1 job
+        run: python -m pip install pip==26.3 pytest==8.4.2 iniconfig==2.3.1 packaging==26.4 pluggy==1.7.0 pygments==2.21.0
+      - name: compare unchanged suites and capture read-only diagnostic observations
+        run: python diagnostics/mobile-m1b/run.py
+      - name: confirm no tracked source was changed
+        if: always()
+        run: |
+          git -C .ci/ide-baseline diff --exit-code
+          git -C .ci/ide-m1 diff --exit-code
+          git -C .ci/agent-bridge diff --exit-code
+      - name: preserve only sanitized results (never raw logs or workspaces)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: mobile-m1b-investigation-${{ github.run_id }}
+          path: diagnostics/mobile-m1b/results/sanitized/
+          retention-days: 14
+          if-no-files-found: error

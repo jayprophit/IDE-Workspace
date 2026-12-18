@@ -1,0 +1,6 @@
+{
+  "ast_parse": "PASS (2 files)",
+  "sanitizer_assertions": 5,
+  "status": "PASS",
+  "native_AB_tests": "NOT RUN locally; GitHub harness pending"
+}

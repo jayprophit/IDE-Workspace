@@ -1,0 +1,10 @@
+{
+  "kind": "pure-policy-probe",
+  "source_revision": "fda42f3f52115df1c8080ecaa84c005ee904af14",
+  "scope": "in-memory fixture grant; no actual tool/command dispatch",
+  "issued": true,
+  "grant_resource": "workspace:m1b-policy-fixture/proj/gate.txt",
+  "executor_query_resource": "workspace:/m1b-policy-fixture/proj/gate.txt",
+  "allowed": false,
+  "revoked": true
+}
