@@ -1,0 +1,673 @@
+{
+  "kind": "M1B-investigation",
+  "baseline": "15691f275c45f94f601922e9d44e7a72dfd125f8",
+  "m1": "14c3315bb04c3f62eaf1f54208a22a1910a3e2cd",
+  "bridge": "fda42f3f52115df1c8080ecaa84c005ee904af14",
+  "integration_sources_equal": true,
+  "integration_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bridge_client.py": "674e8e729d7d1b1065fcf0e7a52a622be0d9b462e5c0d09d132d575ea14e6c8b",
+    "bridge_config.py": "ae5ed2c59dffd2205830c7c1e069fc26522e09e937cd6879b93560905e8bc322",
+    "bridge_service.py": "88079bf86e53e4ed667c138ae00f279aeabaf3d4ca5dc8a524272fcddb3aa69b",
+    "proposal_adapter.py": "2ff26bf9a2a839fa44210f1c6201f0ed1a842905312aa4ccb784d68d99e03c80",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/test_bridge_live_loopback.py": "76a8eae3604ca589e084648eae42b7fd9ffe61c663d2361d46c63d4983bd6a64",
+    "tests/test_bridge_vertical_slice.py": "a4c4c230ff15ceeae61278bc0d406c13e359d478f0d4d2687fb421e19c09eb73",
+    "tests/test_expanded_workflow.py": "f10b68334e0489a9ba1b4a87c72d4cc4e871d763c5ffcc74ca2fecdd896fcb7f",
+    "tests/test_proposal_adapter.py": "def4128a825a190b2386a58ff3a08955e6a8467601c6e27f8ff9a1b48701d069",
+    "tests/test_proposal_adapter_mutations.py": "370bd331f0e0cdf2de0ede602e8141f117ec4ced2caf335530c8c27d46f96e55",
+    "tests/test_proposal_vertical_slice.py": "3a6b49d7dbfb264635287211c3d43c609010b5621358182484ba35fbbe40fee7"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "implementation": "CPython",
+    "os": "Linux",
+    "machine": "x86_64",
+    "image_os": "ubuntu26",
+    "image_version": "20261129.15.1",
+    "runner_label": "ubuntu-latest",
+    "dependencies": {
+      "pip": "26.3",
+      "pytest": "8.4.2",
+      "iniconfig": "2.3.1",
+      "packaging": "26.4",
+      "pluggy": "1.7.0",
+      "pygments": "2.21.0"
+    }
+  },
+  "runs": [
+    {
+      "label": "baseline",
+      "exit_code": 1,
+      "timed_out": false,
+      "observer_enabled": false,
+      "cases": [
+        {
+          "class": "integration.tests.test_bridge_live_loopback.LiveLoopbackTests",
+          "name": "test_health_capabilities_session",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_bridge_vertical_slice.TestApprovedVerticalSlice",
+          "name": "test_approve_executes_and_the_world_shows_it",
+          "status": "FAIL"
+        },
+        {
+          "class": "integration.tests.test_bridge_vertical_slice.TestApprovedVerticalSlice",
+          "name": "test_the_approval_only_authorizes_the_approved_effect",
+          "status": "FAIL"
+        },
+        {
+          "class": "integration.tests.test_bridge_vertical_slice.TestDeniedVerticalSlice",
+          "name": "test_a_denial_cannot_be_overturned_afterwards",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_bridge_vertical_slice.TestDeniedVerticalSlice",
+          "name": "test_deny_blocks_the_effect_and_reports_blocked",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_bridge_vertical_slice.TestUnansweredVerticalSlice",
+          "name": "test_ask_is_denied_not_routed_to_a_ui_that_cannot_act",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_bridge_vertical_slice.TestUnansweredVerticalSlice",
+          "name": "test_session_creation_is_refused_when_the_runtime_has_no_channel",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_bridge_vertical_slice.TestCancelledVerticalSlice",
+          "name": "test_cancel_ends_a_waiting_approval_without_effect",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_expanded_workflow.TestExpandedWorkflow",
+          "name": "test_inspect_plan_fix_verify",
+          "status": "FAIL"
+        },
+        {
+          "class": "integration.tests.test_expanded_workflow.TestWorkflowFailures",
+          "name": "test_delayed_result_then_poll",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_expanded_workflow.TestWorkflowFailures",
+          "name": "test_denied_correction_leaves_world_unchanged",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_expanded_workflow.TestWorkflowFailures",
+          "name": "test_malformed_request_fails_closed",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_expanded_workflow.TestWorkflowFailures",
+          "name": "test_service_down_fails_loud",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_expanded_workflow.TestWorkflowFailures",
+          "name": "test_stale_approval_cannot_authorize",
+          "status": "FAIL"
+        },
+        {
+          "class": "integration.tests.test_expanded_workflow.TestWorkflowFailures",
+          "name": "test_tampered_parameters_refused_before_wire",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_expanded_workflow.TestWorkflowRepeat",
+          "name": "test_core_flow_repeats_cleanly",
+          "status": "FAIL"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptValid",
+          "name": "test_approval_required_disposition_passes_through",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptValid",
+          "name": "test_digest_convention_is_stable",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptValid",
+          "name": "test_digests_do_not_reach_the_wire",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptValid",
+          "name": "test_empty_parameters_with_matching_digest",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptValid",
+          "name": "test_explicit_session_label_overrides_run",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptValid",
+          "name": "test_host_options_pass_through_untouched",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptValid",
+          "name": "test_identity_and_correlation_survive",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptValid",
+          "name": "test_valid_proposal_maps_every_wire_field",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptRefusals",
+          "name": "test_digest_mismatch_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptRefusals",
+          "name": "test_finish_verb_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptRefusals",
+          "name": "test_malformed_digest_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptRefusals",
+          "name": "test_missing_fields_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptRefusals",
+          "name": "test_missing_workspace_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptRefusals",
+          "name": "test_move_with_dest_maps",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptRefusals",
+          "name": "test_move_without_dest_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptRefusals",
+          "name": "test_non_dict_parameters_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptRefusals",
+          "name": "test_non_object_proposal_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptRefusals",
+          "name": "test_refused_disposition_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptRefusals",
+          "name": "test_unknown_disposition_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptNoAuthoritySmuggling",
+          "name": "test_adapter_never_invents_approval",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptNoAuthoritySmuggling",
+          "name": "test_banned_keys_in_parameters_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptNoAuthoritySmuggling",
+          "name": "test_banned_keys_in_proposal_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptNoAuthoritySmuggling",
+          "name": "test_banned_list_is_not_empty",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptNoAuthoritySmuggling",
+          "name": "test_host_fields_smuggled_in_proposal_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptNoAuthoritySmuggling",
+          "name": "test_nested_banned_keys_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter_mutations.MutationSensitivity",
+          "name": "test_every_mutation_is_caught",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_vertical_slice.TestScenarioAllow",
+          "name": "test_allow_end_to_end",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_vertical_slice.TestScenarioDeny",
+          "name": "test_deny_end_to_end",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_vertical_slice.TestScenarioAsk",
+          "name": "test_ask_end_to_end",
+          "status": "FAIL"
+        },
+        {
+          "class": "integration.tests.test_proposal_vertical_slice.TestScenarioAsk",
+          "name": "test_non_interactive_runtime_refuses_explicitly",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_vertical_slice.TestScenarioMultiResource",
+          "name": "test_move_both_sides_gated",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_vertical_slice.TestScenarioAllDenied",
+          "name": "test_all_denied_is_blocked_not_success",
+          "status": "PASS"
+        }
+      ],
+      "counts": {
+        "PASS": 42,
+        "FAIL": 6,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "classification": "FAIL"
+    },
+    {
+      "label": "m1",
+      "exit_code": 1,
+      "timed_out": false,
+      "observer_enabled": false,
+      "cases": [
+        {
+          "class": "integration.tests.test_bridge_live_loopback.LiveLoopbackTests",
+          "name": "test_health_capabilities_session",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_bridge_vertical_slice.TestApprovedVerticalSlice",
+          "name": "test_approve_executes_and_the_world_shows_it",
+          "status": "FAIL"
+        },
+        {
+          "class": "integration.tests.test_bridge_vertical_slice.TestApprovedVerticalSlice",
+          "name": "test_the_approval_only_authorizes_the_approved_effect",
+          "status": "FAIL"
+        },
+        {
+          "class": "integration.tests.test_bridge_vertical_slice.TestDeniedVerticalSlice",
+          "name": "test_a_denial_cannot_be_overturned_afterwards",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_bridge_vertical_slice.TestDeniedVerticalSlice",
+          "name": "test_deny_blocks_the_effect_and_reports_blocked",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_bridge_vertical_slice.TestUnansweredVerticalSlice",
+          "name": "test_ask_is_denied_not_routed_to_a_ui_that_cannot_act",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_bridge_vertical_slice.TestUnansweredVerticalSlice",
+          "name": "test_session_creation_is_refused_when_the_runtime_has_no_channel",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_bridge_vertical_slice.TestCancelledVerticalSlice",
+          "name": "test_cancel_ends_a_waiting_approval_without_effect",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_expanded_workflow.TestExpandedWorkflow",
+          "name": "test_inspect_plan_fix_verify",
+          "status": "FAIL"
+        },
+        {
+          "class": "integration.tests.test_expanded_workflow.TestWorkflowFailures",
+          "name": "test_delayed_result_then_poll",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_expanded_workflow.TestWorkflowFailures",
+          "name": "test_denied_correction_leaves_world_unchanged",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_expanded_workflow.TestWorkflowFailures",
+          "name": "test_malformed_request_fails_closed",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_expanded_workflow.TestWorkflowFailures",
+          "name": "test_service_down_fails_loud",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_expanded_workflow.TestWorkflowFailures",
+          "name": "test_stale_approval_cannot_authorize",
+          "status": "FAIL"
+        },
+        {
+          "class": "integration.tests.test_expanded_workflow.TestWorkflowFailures",
+          "name": "test_tampered_parameters_refused_before_wire",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_expanded_workflow.TestWorkflowRepeat",
+          "name": "test_core_flow_repeats_cleanly",
+          "status": "FAIL"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptValid",
+          "name": "test_approval_required_disposition_passes_through",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptValid",
+          "name": "test_digest_convention_is_stable",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptValid",
+          "name": "test_digests_do_not_reach_the_wire",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptValid",
+          "name": "test_empty_parameters_with_matching_digest",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptValid",
+          "name": "test_explicit_session_label_overrides_run",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptValid",
+          "name": "test_host_options_pass_through_untouched",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptValid",
+          "name": "test_identity_and_correlation_survive",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptValid",
+          "name": "test_valid_proposal_maps_every_wire_field",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptRefusals",
+          "name": "test_digest_mismatch_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptRefusals",
+          "name": "test_finish_verb_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptRefusals",
+          "name": "test_malformed_digest_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptRefusals",
+          "name": "test_missing_fields_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptRefusals",
+          "name": "test_missing_workspace_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptRefusals",
+          "name": "test_move_with_dest_maps",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptRefusals",
+          "name": "test_move_without_dest_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptRefusals",
+          "name": "test_non_dict_parameters_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptRefusals",
+          "name": "test_non_object_proposal_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptRefusals",
+          "name": "test_refused_disposition_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptRefusals",
+          "name": "test_unknown_disposition_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptNoAuthoritySmuggling",
+          "name": "test_adapter_never_invents_approval",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptNoAuthoritySmuggling",
+          "name": "test_banned_keys_in_parameters_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptNoAuthoritySmuggling",
+          "name": "test_banned_keys_in_proposal_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptNoAuthoritySmuggling",
+          "name": "test_banned_list_is_not_empty",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptNoAuthoritySmuggling",
+          "name": "test_host_fields_smuggled_in_proposal_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter.AdaptNoAuthoritySmuggling",
+          "name": "test_nested_banned_keys_refused",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_adapter_mutations.MutationSensitivity",
+          "name": "test_every_mutation_is_caught",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_vertical_slice.TestScenarioAllow",
+          "name": "test_allow_end_to_end",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_vertical_slice.TestScenarioDeny",
+          "name": "test_deny_end_to_end",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_vertical_slice.TestScenarioAsk",
+          "name": "test_ask_end_to_end",
+          "status": "FAIL"
+        },
+        {
+          "class": "integration.tests.test_proposal_vertical_slice.TestScenarioAsk",
+          "name": "test_non_interactive_runtime_refuses_explicitly",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_vertical_slice.TestScenarioMultiResource",
+          "name": "test_move_both_sides_gated",
+          "status": "PASS"
+        },
+        {
+          "class": "integration.tests.test_proposal_vertical_slice.TestScenarioAllDenied",
+          "name": "test_all_denied_is_blocked_not_success",
+          "status": "PASS"
+        }
+      ],
+      "counts": {
+        "PASS": 42,
+        "FAIL": 6,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "classification": "FAIL"
+    },
+    {
+      "label": "F1",
+      "exit_code": 1,
+      "timed_out": false,
+      "observer_enabled": true,
+      "cases": [
+        {
+          "class": "integration.tests.test_bridge_vertical_slice.TestApprovedVerticalSlice",
+          "name": "test_approve_executes_and_the_world_shows_it",
+          "status": "FAIL"
+        }
+      ],
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "classification": "FAIL"
+    },
+    {
+      "label": "F2",
+      "exit_code": 1,
+      "timed_out": false,
+      "observer_enabled": true,
+      "cases": [
+        {
+          "class": "integration.tests.test_bridge_vertical_slice.TestApprovedVerticalSlice",
+          "name": "test_the_approval_only_authorizes_the_approved_effect",
+          "status": "FAIL"
+        }
+      ],
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "classification": "FAIL"
+    },
+    {
+      "label": "F3",
+      "exit_code": 1,
+      "timed_out": false,
+      "observer_enabled": true,
+      "cases": [
+        {
+          "class": "integration.tests.test_expanded_workflow.TestExpandedWorkflow",
+          "name": "test_inspect_plan_fix_verify",
+          "status": "FAIL"
+        }
+      ],
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "classification": "FAIL"
+    },
+    {
+      "label": "F4",
+      "exit_code": 1,
+      "timed_out": false,
+      "observer_enabled": true,
+      "cases": [
+        {
+          "class": "integration.tests.test_expanded_workflow.TestWorkflowFailures",
+          "name": "test_stale_approval_cannot_authorize",
+          "status": "FAIL"
+        }
+      ],
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "classification": "FAIL"
+    },
+    {
+      "label": "F5",
+      "exit_code": 1,
+      "timed_out": false,
+      "observer_enabled": true,
+      "cases": [
+        {
+          "class": "integration.tests.test_expanded_workflow.TestWorkflowRepeat",
+          "name": "test_core_flow_repeats_cleanly",
+          "status": "FAIL"
+        }
+      ],
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "classification": "FAIL"
+    },
+    {
+      "label": "F6",
+      "exit_code": 1,
+      "timed_out": false,
+      "observer_enabled": true,
+      "cases": [
+        {
+          "class": "integration.tests.test_proposal_vertical_slice.TestScenarioAsk",
+          "name": "test_ask_end_to_end",
+          "status": "FAIL"
+        }
+      ],
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "classification": "FAIL"
+    }
+  ],
+  "source_py_unchanged": true,
+  "a_b_same_failure_set": true,
+  "production_patches_applied": false
+}

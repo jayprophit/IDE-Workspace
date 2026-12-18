@@ -1,0 +1,467 @@
+{
+  "kind": "M1B-case-trace",
+  "case": "F4",
+  "test": "test_expanded_workflow.py::TestWorkflowFailures::test_stale_approval_cannot_authorize",
+  "events_recorded": 111,
+  "executor_write_calls": 0,
+  "subprocess_shell_calls": 0,
+  "spine": [
+    {
+      "case": "F4",
+      "pid": 3335,
+      "thread": "Thread-2 (process_request_thread)",
+      "monotonic_ns": 78691050393,
+      "source": "actions.py",
+      "line": 362,
+      "function": "map_action_outcome",
+      "event": "return",
+      "task_id": "t-da25ea849f",
+      "action_id": "apx-write-write-fbde3013b6f62de6",
+      "returned": {
+        "status": "PLANNING",
+        "outcome": "WAITING_APPROVAL",
+        "action_id": "apx-write-write-fbde3013b6f62de6",
+        "task_id": "t-da25ea849f",
+        "session_id": "s-c409f8539f",
+        "approval_id": "ap-6fcde4551a"
+      },
+      "process_sequence": 26
+    },
+    {
+      "case": "F4",
+      "pid": 3335,
+      "thread": "Thread-3 (process_request_thread)",
+      "monotonic_ns": 78697196352,
+      "source": "actions.py",
+      "line": 362,
+      "function": "map_action_outcome",
+      "event": "return",
+      "task_id": "t-da25ea849f",
+      "action_id": "apx-write-write-fbde3013b6f62de6",
+      "returned": {
+        "status": "PLANNING",
+        "outcome": "WAITING_APPROVAL",
+        "action_id": "apx-write-write-fbde3013b6f62de6",
+        "task_id": "t-da25ea849f",
+        "session_id": "s-c409f8539f",
+        "approval_id": "ap-6fcde4551a"
+      },
+      "process_sequence": 29
+    },
+    {
+      "case": "F4",
+      "pid": 3335,
+      "thread": "Thread-5 (process_request_thread)",
+      "monotonic_ns": 78707383797,
+      "source": "runtime.py",
+      "line": 503,
+      "function": "Session.resolve_approval",
+      "event": "call",
+      "approval_id": "ap-6fcde4551a",
+      "decision": "approve-once",
+      "session_id": "s-c409f8539f",
+      "effective_workspace": "/<TEMP>/proj",
+      "process_sequence": 30
+    },
+    {
+      "case": "F4",
+      "pid": 3335,
+      "thread": "task-t-da25ea849f",
+      "monotonic_ns": 78709690451,
+      "source": "policy.py",
+      "line": 211,
+      "function": "ApprovalManager.decide",
+      "event": "return",
+      "act": "write",
+      "action_data": {
+        "path": "calc.py",
+        "action": "write",
+        "content_sha256": "ba1a531f581d2e6094e978ed6f7aca7a8d92eeb62c6e7ad73ee692f7f18bc772",
+        "content_bytes": 32
+      },
+      "returned": {
+        "decision": "approve-once",
+        "approved": true,
+        "level": "ASK_ALL_WRITES",
+        "risk": "SAFE"
+      },
+      "process_sequence": 37
+    },
+    {
+      "case": "F4",
+      "pid": 3335,
+      "thread": "task-t-da25ea849f",
+      "monotonic_ns": 78713187179,
+      "source": "aether_policy_bridge.py",
+      "line": 494,
+      "function": "issue_approved_action_grant",
+      "event": "return",
+      "session_id": "s-c409f8539f",
+      "action": "write",
+      "subject": "service:agent-bridge:workspace:b7590bd79dd36dcf:session:s-c409f8539f",
+      "resource": "calc.py",
+      "workspace_path": "/<TEMP>/proj",
+      "returned": {
+        "ok": true,
+        "granted": true,
+        "capability": "filesystem:write",
+        "resource": "workspace:<TEMP>/proj/calc.py"
+      },
+      "process_sequence": 41
+    },
+    {
+      "case": "F4",
+      "pid": 3335,
+      "thread": "Thread-7 (process_request_thread)",
+      "monotonic_ns": 78730085285,
+      "source": "actions.py",
+      "line": 372,
+      "function": "map_action_outcome",
+      "event": "return",
+      "task_id": "t-da25ea849f",
+      "action_id": "apx-write-write-fbde3013b6f62de6",
+      "returned": {
+        "status": "PLANNING",
+        "outcome": "UNKNOWN_OUTCOME",
+        "action_id": "apx-write-write-fbde3013b6f62de6",
+        "task_id": "t-da25ea849f",
+        "session_id": "s-c409f8539f"
+      },
+      "process_sequence": 43
+    },
+    {
+      "case": "F4",
+      "pid": 3335,
+      "thread": "task-t-da25ea849f",
+      "monotonic_ns": 78762357200,
+      "source": "executor.py",
+      "line": 330,
+      "function": "Executor._check_policy",
+      "event": "return",
+      "action": "write",
+      "capability": "filesystem:write",
+      "subject": "service:agent-bridge:workspace:b7590bd79dd36dcf:session:s-c409f8539f",
+      "resource": "calc.py",
+      "norm_resource": "workspace:/<TEMP>/proj/calc.py",
+      "session_id": "s-c409f8539f",
+      "effective_workspace": "/<TEMP>/proj",
+      "returned": {
+        "allowed": false,
+        "decision": "deny"
+      },
+      "process_sequence": 52
+    },
+    {
+      "case": "F4",
+      "pid": 3335,
+      "thread": "task-t-da25ea849f",
+      "monotonic_ns": 78762526404,
+      "source": "executor.py",
+      "line": 1214,
+      "function": "Executor.dispatch",
+      "event": "return",
+      "action_id": "a-s-c409f8539f-t-da25ea849f-1-1",
+      "action_data": {
+        "path": "calc.py",
+        "action": "write",
+        "content_sha256": "ba1a531f581d2e6094e978ed6f7aca7a8d92eeb62c6e7ad73ee692f7f18bc772",
+        "content_bytes": 32
+      },
+      "session_id": "s-c409f8539f",
+      "effective_workspace": "/<TEMP>/proj",
+      "world": [
+        {
+          "name": "gate.txt",
+          "exists": false
+        },
+        {
+          "name": "scenario.txt",
+          "exists": false
+        },
+        {
+          "name": "calc.py",
+          "exists": true,
+          "bytes": 36,
+          "sha256": "9af6d94b08f7884e06460c7bbfa337e773eeac1f4e7eae9da4c69310a8c3a2da"
+        },
+        {
+          "name": "round0.txt",
+          "exists": false
+        },
+        {
+          "name": "round1.txt",
+          "exists": false
+        },
+        {
+          "name": "SHOULD-NEVER-RUN.txt",
+          "exists": false
+        }
+      ],
+      "journal": [],
+      "returned": {
+        "ok": false,
+        "executed": false,
+        "kind": "POLICY_DENIED",
+        "error_sha256": "8fa9e8db394ed6d9f267829d757aac86ca08a215d0d91f6bf507acf1d67f8a76",
+        "error_category": "default-deny"
+      },
+      "process_sequence": 53
+    },
+    {
+      "case": "F4",
+      "pid": 3335,
+      "thread": "task-t-da25ea849f",
+      "monotonic_ns": 78764067709,
+      "source": "aether_policy_bridge.py",
+      "line": 513,
+      "function": "revoke_approved_action_grant",
+      "event": "return",
+      "session_id": "s-c409f8539f",
+      "action": "write",
+      "subject": "service:agent-bridge:workspace:b7590bd79dd36dcf:session:s-c409f8539f",
+      "resource": "calc.py",
+      "workspace_path": "/<TEMP>/proj",
+      "returned": "True",
+      "process_sequence": 57
+    },
+    {
+      "case": "F4",
+      "pid": 3335,
+      "thread": "task-t-da25ea849f",
+      "monotonic_ns": 78764200342,
+      "source": "bridge.py",
+      "line": 200,
+      "function": "_failure_kind",
+      "event": "return",
+      "returned": "EXECUTION_ERROR",
+      "process_sequence": 59
+    },
+    {
+      "case": "F4",
+      "pid": 3335,
+      "thread": "Thread-8 (process_request_thread)",
+      "monotonic_ns": 79053538652,
+      "source": "actions.py",
+      "line": 372,
+      "function": "map_action_outcome",
+      "event": "return",
+      "task_id": "t-da25ea849f",
+      "action_id": "apx-write-write-fbde3013b6f62de6",
+      "returned": {
+        "status": "PLANNING",
+        "outcome": "UNKNOWN_OUTCOME",
+        "action_id": "apx-write-write-fbde3013b6f62de6",
+        "task_id": "t-da25ea849f",
+        "session_id": "s-c409f8539f"
+      },
+      "process_sequence": 67
+    },
+    {
+      "case": "F4",
+      "pid": 3335,
+      "thread": "task-t-da25ea849f",
+      "monotonic_ns": 79086104396,
+      "source": "bridge.py",
+      "line": 319,
+      "function": "build_task_result",
+      "event": "return",
+      "returned": {
+        "effect_achieved": false,
+        "blocked": false,
+        "denied_actions": 0,
+        "status": "REVIEWING",
+        "task_id": "t-da25ea849f",
+        "session_id": "s-c409f8539f",
+        "error_kinds": [
+          "EXECUTION_ERROR"
+        ],
+        "files_created_count": 0,
+        "files_modified_count": 0,
+        "files_deleted_count": 0,
+        "commands_executed_count": 0
+      },
+      "process_sequence": 69
+    },
+    {
+      "case": "F4",
+      "pid": 3335,
+      "thread": "task-t-da25ea849f",
+      "monotonic_ns": 79086862235,
+      "source": "runtime.py",
+      "line": 347,
+      "function": "Session._execute",
+      "event": "return",
+      "task_id": "t-da25ea849f",
+      "session_id": "s-c409f8539f",
+      "effective_workspace": "/<TEMP>/proj",
+      "task_status": "COMPLETED",
+      "task_result": {
+        "effect_achieved": false,
+        "blocked": false,
+        "denied_actions": 0,
+        "status": "COMPLETED",
+        "task_id": "t-da25ea849f",
+        "session_id": "s-c409f8539f",
+        "error_kinds": [
+          "EXECUTION_ERROR"
+        ],
+        "files_created_count": 0,
+        "files_modified_count": 0,
+        "files_deleted_count": 0,
+        "commands_executed_count": 0
+      },
+      "exception_class": null,
+      "returned": null,
+      "process_sequence": 74
+    },
+    {
+      "case": "F4",
+      "pid": 3335,
+      "thread": "Thread-9 (process_request_thread)",
+      "monotonic_ns": 79363465353,
+      "source": "actions.py",
+      "line": 357,
+      "function": "map_action_outcome",
+      "event": "return",
+      "task_id": "t-da25ea849f",
+      "action_id": "apx-write-write-fbde3013b6f62de6",
+      "returned": {
+        "effect_achieved": false,
+        "blocked": false,
+        "denied_actions": 0,
+        "status": "COMPLETED",
+        "outcome": "SUCCEEDED",
+        "action_id": "apx-write-write-fbde3013b6f62de6",
+        "task_id": "t-da25ea849f",
+        "session_id": "s-c409f8539f",
+        "output": {
+          "files_created_count": 0,
+          "files_modified_count": 0,
+          "files_deleted_count": 0,
+          "commands_executed_count": 0
+        }
+      },
+      "process_sequence": 76
+    },
+    {
+      "case": "F4",
+      "pid": 3335,
+      "thread": "Thread-10 (process_request_thread)",
+      "monotonic_ns": 79527508554,
+      "source": "actions.py",
+      "line": 362,
+      "function": "map_action_outcome",
+      "event": "return",
+      "task_id": "t-9bc2dfe2bb",
+      "action_id": "apx-write-write-3f7962b1df002e75",
+      "returned": {
+        "status": "PLANNING",
+        "outcome": "WAITING_APPROVAL",
+        "action_id": "apx-write-write-3f7962b1df002e75",
+        "task_id": "t-9bc2dfe2bb",
+        "session_id": "s-c409f8539f",
+        "approval_id": "ap-75920ce576"
+      },
+      "process_sequence": 98
+    },
+    {
+      "case": "F4",
+      "pid": 3335,
+      "thread": "Thread-11 (process_request_thread)",
+      "monotonic_ns": 79534195343,
+      "source": "actions.py",
+      "line": 362,
+      "function": "map_action_outcome",
+      "event": "return",
+      "task_id": "t-9bc2dfe2bb",
+      "action_id": "apx-write-write-3f7962b1df002e75",
+      "returned": {
+        "status": "PLANNING",
+        "outcome": "WAITING_APPROVAL",
+        "action_id": "apx-write-write-3f7962b1df002e75",
+        "task_id": "t-9bc2dfe2bb",
+        "session_id": "s-c409f8539f",
+        "approval_id": "ap-75920ce576"
+      },
+      "process_sequence": 101
+    },
+    {
+      "case": "F4",
+      "pid": 3335,
+      "thread": "Thread-12 (process_request_thread)",
+      "monotonic_ns": 79539869392,
+      "source": "runtime.py",
+      "line": 503,
+      "function": "Session.resolve_approval",
+      "event": "call",
+      "approval_id": "ap-75920ce576",
+      "decision": "deny",
+      "session_id": "s-c409f8539f",
+      "effective_workspace": "/<TEMP>/proj",
+      "process_sequence": 102
+    },
+    {
+      "case": "F4",
+      "pid": 3335,
+      "thread": "task-t-9bc2dfe2bb",
+      "monotonic_ns": 79542066907,
+      "source": "policy.py",
+      "line": 211,
+      "function": "ApprovalManager.decide",
+      "event": "return",
+      "act": "write",
+      "action_data": {
+        "path": "calc.py",
+        "action": "write",
+        "content_sha256": "9af6d94b08f7884e06460c7bbfa337e773eeac1f4e7eae9da4c69310a8c3a2da",
+        "content_bytes": 36
+      },
+      "returned": {
+        "decision": "deny",
+        "approved": false,
+        "level": "ASK_ALL_WRITES",
+        "risk": "SAFE"
+      },
+      "process_sequence": 109
+    },
+    {
+      "case": "F4",
+      "pid": 3334,
+      "thread": "MainThread",
+      "monotonic_ns": 79548675222,
+      "source": "bridge_service.py",
+      "line": 152,
+      "function": "BridgeService.stop",
+      "event": "call",
+      "world_before_stop": [
+        {
+          "name": "gate.txt",
+          "exists": false
+        },
+        {
+          "name": "scenario.txt",
+          "exists": false
+        },
+        {
+          "name": "calc.py",
+          "exists": true,
+          "bytes": 36,
+          "sha256": "9af6d94b08f7884e06460c7bbfa337e773eeac1f4e7eae9da4c69310a8c3a2da"
+        },
+        {
+          "name": "round0.txt",
+          "exists": false
+        },
+        {
+          "name": "round1.txt",
+          "exists": false
+        },
+        {
+          "name": "SHOULD-NEVER-RUN.txt",
+          "exists": false
+        }
+      ],
+      "process_sequence": 1
+    }
+  ]
+}

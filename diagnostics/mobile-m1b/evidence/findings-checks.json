@@ -1,0 +1,25 @@
+{
+  "kind": "local-evidence-consistency-checks",
+  "passed": true,
+  "native_suite_run": false,
+  "patched_tests_run": false,
+  "proposed_regression_ast_only": true,
+  "preliminary_projection_check": {
+    "status": "FAILED_HARNESS_TYPE_EXPECTATION",
+    "error_class": "AssertionError",
+    "diagnosis": "Original observer serializes a scalar Boolean as the exact string True; projection corrected to strict equality, not truthiness. No original test/source rerun or change."
+  },
+  "original_pinned_bridge_files_reverified": 27,
+  "cases_checked": 6,
+  "checks": [
+    "exact 48-case A/B counts and six failure identities",
+    "observer disabled for both controls",
+    "six explicit approval-issued grant/resource mismatches, same subjects/capabilities",
+    "six explicit executor refusal results and normal-return revocations",
+    "empty mutation journals and unchanged dispatch/final sampled world",
+    "causal event order before terminal and final snapshot",
+    "observed reporting error kinds and F3 command/effect inflation",
+    "complete causal spines below cap",
+    "original source SHA256 and Git blob bytes unchanged"
+  ]
+}

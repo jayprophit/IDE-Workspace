@@ -1,0 +1,146 @@
+{
+  "kind": "mobile-m1b-investigation-byte-manifest",
+  "excludes": "this manifest own bytes to avoid self-reference",
+  "files": [
+    {
+      "path": ".github/workflows/mobile-m1b-artifact-readout.yml",
+      "sha256": "d256f3107adf5085cc88e8666c0bd66319710d605e840bc1d470ed2c4bf1ba57",
+      "git_blob_sha": "52416a3dad572408740a2fe82a58a996b8a43017"
+    },
+    {
+      "path": ".github/workflows/mobile-m1b-investigation.yml",
+      "sha256": "9950d92f666d1e64b25206eceb08b5698773a487ae710df487977619644cb31b",
+      "git_blob_sha": "aed2ffee8a29fe563ae62c036b4157612656edba"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/FAILURE_MATRIX.json",
+      "sha256": "9608fc3af1480f8c63b0171cd92016ed0828d5f809e6b773ac8b53e558774a3c",
+      "git_blob_sha": "d0f67e30b9993c5689ee0c757aa1c3d4800e5046"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/PLAN.md",
+      "sha256": "0772115b4c9e4900fb29fe4df2dab8d1ca801110545774f211bbb3dc1ed78567",
+      "git_blob_sha": "9089d913b7a4ebe6ca32b39b6dc6cb2ca89db279"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/README.md",
+      "sha256": "28d123ac90d26ac464b2058aac862d2a2c96ee3dd745a51371ecb91393304ad5",
+      "git_blob_sha": "0ed543cab937be0e356972543b870cd3eaf079c0"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/REGRESSIONS.md",
+      "sha256": "59f280d196059d42b06e8e0d40e152146b2be04508a7db6fc2d54c5523706afb",
+      "git_blob_sha": "6d74b398f5d60a09e1d959632e932e746bb86b9e"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/REPORT.md",
+      "sha256": "02e661f0d964387f5a251292011c5f0792c2dcd3aefe4ca690fe7efafe4c82ee",
+      "git_blob_sha": "b6e43c2ffc1cf583f9e1a1b52fd52aea0077280a"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/SOURCE_AUDIT.md",
+      "sha256": "f9829af8c436db15fc54477afa621e19ee3ca4f19e60db9a2fc86d9fec0bba59",
+      "git_blob_sha": "dc70fe5f6d354f2bbb000250d43855ed1efd15f6"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/artifact_readout.py",
+      "sha256": "adf00e9b3261b02efd18e21a821439a1b7b8f8566ffb3b4113e515eae5ce13af",
+      "git_blob_sha": "c820e2185ce8356df83bca114a053d2c4e3ebc45"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/evidence/F1-trace.json",
+      "sha256": "939aeb1ce7949cf60999d87cabe2bc888b43d4bf28b6928dce5c9bf403a0c80c",
+      "git_blob_sha": "aef9a2ddb5a09ea3f1afd412dee99f4933a621fb"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/evidence/F2-trace.json",
+      "sha256": "b2f24d6deb2548a2486e38cb6311b0dc9a24e05fccadcdca3a4fbb579266001c",
+      "git_blob_sha": "336c88ebdf9ae847765b1dbfd00450f063d9ae58"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/evidence/F3-trace.json",
+      "sha256": "41ab1af6974dd4a2b017fd2116946e13bd152e5180e8650617dc215bb5367a7f",
+      "git_blob_sha": "2dd74a1503168b25d976de654bc2391c32934da7"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/evidence/F4-trace.json",
+      "sha256": "bb80d4845beb6d57a57e44ae7c2ff9d36ba34c7c526a332d01ac97a38a74e948",
+      "git_blob_sha": "df3dd3458d8284b8f59fed3ace5864f10e967db8"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/evidence/F5-trace.json",
+      "sha256": "20a83659ed6ef224c9ca93686276302b3bc14a344c64844fde205a4fb1f41e78",
+      "git_blob_sha": "8d96871ca3df9f8af79fe54076d70ba7ac641c23"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/evidence/F6-trace.json",
+      "sha256": "0aef7755274efb144f8f3cf754607d43bc3fcd77913b2c0592eacfda1ef5da13",
+      "git_blob_sha": "42e62475b33c74adb477dcdcfebcc17d3de7dac9"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/evidence/artifact-provenance.json",
+      "sha256": "675fd40c4133e3ef7e6e6eaa6f189ce65f3576bc42e4278926019e7ec37ce3af",
+      "git_blob_sha": "624d718dcd9820f887f76a14e48b419d41f27d51"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/evidence/comparison.json",
+      "sha256": "910aed68e6cdeaf88429876caa1f8dc849ab1d231cf70d6aea558b34420f45aa",
+      "git_blob_sha": "42a4f526322c9aecfbbb8965a264be28f8e7b1dc"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/evidence/findings-checks.json",
+      "sha256": "39ec5a5d3bb88faf1e8afe54bef3d0487cad30ab1ba1c5422c1aece6b3676b4d",
+      "git_blob_sha": "bf5e9ab4806eb4b80e8d82439a28c542417b1325"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/evidence/historical-baseline-log-counters.json",
+      "sha256": "09ae7c6437b7364a1380ef4ed2f457956300e39f0e05842900a829fa4ecd5535",
+      "git_blob_sha": "62f13190b714bf0cc260f5b8e4e566d298f84277"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/evidence/local-harness-checks.json",
+      "sha256": "ee5066e8a7ea3987b937e87345023a19d7737a853efec948b632a277ee56eb45",
+      "git_blob_sha": "8e73d84e80b951f8e6bbf1a41ba7323af834311e"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/evidence/pinned-bridge-source-hashes.json",
+      "sha256": "0c0965560b7206366658f2330551988765303909edeef707f9e07776d3c7c239",
+      "git_blob_sha": "4a7fd258cf9dd5d1ab5ee724db11ba917aafa00e"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/evidence/policy-probe-ipad.json",
+      "sha256": "ea147f069dbc203edb491557a8766f8c93e3b3aa3ff58b31c13da1144e6a98b7",
+      "git_blob_sha": "cc1e8df676aa319727c3caa5665b0fb142ba5aef"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/evidence/protected-ref-verification.json",
+      "sha256": "95130d442566c2272481bf3066bb90a6d7cd20e956ef0a3fe0f3cbf2804bba40",
+      "git_blob_sha": "9589073cbbbea94d5edb05d09325204a8a1ebda2"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/proposals/A-posix-resource-canonicalization.PROPOSED.patch",
+      "sha256": "e37882c41bc5f1e1668b5885a6a48290bf1feed713b682fc7ae00b84a83c74fa",
+      "git_blob_sha": "7e9c12cc2671b4921577cdc1ee957a617e32053c"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/proposals/B-preserve-executor-refusal-evidence.PROPOSED.patch",
+      "sha256": "b6bc8aed73eab25008c5a45ef09fc3652d3df099443549274b1a5b0841ff2811",
+      "git_blob_sha": "f8c89a5ae491d2b2864cbd5dcd0d2d7e3ca6310c"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/proposals/C-policy-regressions.PROPOSED.py.txt",
+      "sha256": "8df85fbbbbb85fc20dbddfbb4c254fe1be40a806174b556261d116f8ff516a88",
+      "git_blob_sha": "6eb3751372547179a773237b46afd19dc6b87436"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/run.py",
+      "sha256": "11ca33b57fc438a00256ac3dd4fddab2e2a651fd9ae9c0ffed057f8bf7c6cba5",
+      "git_blob_sha": "c07192855a74069b3e3fd167ed8d6160910c7fae"
+    },
+    {
+      "path": "diagnostics/mobile-m1b/sitecustomize.py",
+      "sha256": "ca77f5c34cd9d239a4d42132130900f66d5232b9502b26739c962d8b1bf6d4bc",
+      "git_blob_sha": "e91524a6ee5a94ffade64022fcdc3f70100720fd"
+    }
+  ]
+}

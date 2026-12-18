@@ -1,0 +1,50 @@
+{
+  "kind": "protected-ref-verification",
+  "method": "live authenticated GitHub API GET after investigation and before findings-only commit",
+  "all_unchanged": true,
+  "refs": [
+    {
+      "repository": "IDE-Workspace",
+      "ref": "refs/heads/feature/mobile-agent-foundation",
+      "expected": "5bcd4d54e29ec9b2d8181996f725ba7a5b2bbc6e",
+      "actual": "5bcd4d54e29ec9b2d8181996f725ba7a5b2bbc6e",
+      "unchanged": true
+    },
+    {
+      "repository": "IDE-Workspace",
+      "ref": "refs/heads/master",
+      "expected": "15691f275c45f94f601922e9d44e7a72dfd125f8",
+      "actual": "15691f275c45f94f601922e9d44e7a72dfd125f8",
+      "unchanged": true
+    },
+    {
+      "repository": "Agent-Bridge",
+      "ref": "refs/heads/main",
+      "expected": "fda42f3f52115df1c8080ecaa84c005ee904af14",
+      "actual": "fda42f3f52115df1c8080ecaa84c005ee904af14",
+      "unchanged": true
+    },
+    {
+      "repository": "Genesis",
+      "ref": "refs/heads/main",
+      "expected": "f8484cb9afcedded805eca3d7d12c03352b1a21c",
+      "actual": "f8484cb9afcedded805eca3d7d12c03352b1a21c",
+      "unchanged": true
+    },
+    {
+      "repository": "Genesis",
+      "ref": "refs/heads/security/tools-phase3c",
+      "expected": "d9b4980159138254f0b6e8cdaf56eebd73dcb50e",
+      "actual": "d9b4980159138254f0b6e8cdaf56eebd73dcb50e",
+      "unchanged": true
+    },
+    {
+      "repository": "Genesis",
+      "ref": "refs/heads/security/phase3j-ci-assurance",
+      "expected": "849f684f86192fcf23c7f6d8af4fc89cbae63e26",
+      "actual": "849f684f86192fcf23c7f6d8af4fc89cbae63e26",
+      "unchanged": true
+    }
+  ],
+  "investigation_parent_before_findings": "69b4a3276154e49409619526cc259f691f0013f7"
+}

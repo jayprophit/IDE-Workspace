@@ -1,0 +1,11 @@
+--- a/aether_policy_bridge.py
++++ b/aether_policy_bridge.py
+@@ -454,7 +454,7 @@
+     if (raw.startswith("workspace:") or raw.startswith("/")
+             or (len(raw) > 1 and raw[1] == ":")):
+         return ""
+-    ws = f"workspace:{canonical_resource(str(Path(workspace_path).resolve()))}"
++    ws = canonical_resource(f"workspace:{Path(workspace_path).resolve()}")
+     candidate = canonical_resource(f"{ws}/{raw.lstrip('/')}")
+     # Must land strictly inside this workspace. A request that canonically
+     # escapes it (../..) is not something a workspace grant can name.

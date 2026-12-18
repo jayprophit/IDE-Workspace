@@ -1,0 +1,17 @@
+--- a/bridge.py
++++ b/bridge.py
+@@ -1703,10 +1703,13 @@
+                                          res_ref)
+         dur_ms = int((time.monotonic() - step_t0) * 1000)
+         kind = None if result.get("ok") else (
++            "POLICY_DENIED" if result.get("kind") == "POLICY_DENIED" else
+             TEST_FAILURE if act == "test" else _failure_kind(result))
+         history.append({"step": step, "action": action, "action_id": action_id,
+                         "validation_ok": True, "approved": True, "approval": verdict,
+-                        "executed": True, "result": result, "kind": kind,
++                        "dispatch_attempted": True,
++                        "executed": result.get("executed", True) is True,
++                        "result": result, "kind": kind,
+                         "duration_ms": dur_ms, "role": role, "called_as": gen_role,
+                         # The model that actually ran this step, which is
+                         # not always the model that was configured for the

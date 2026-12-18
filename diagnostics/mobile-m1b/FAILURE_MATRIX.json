@@ -1,0 +1,947 @@
+{
+  "schema": "mobile-m1b-six-failure-matrix-v1",
+  "basis": "verified original sanitized artifact, unchanged source audit; not patched execution",
+  "workflow_run": 50370247075,
+  "job": 155394946302,
+  "comparison": {
+    "baseline": "15691f275c45f94f601922e9d44e7a72dfd125f8",
+    "m1": "14c3315bb04c3f62eaf1f54208a22a1910a3e2cd",
+    "bridge": "fda42f3f52115df1c8080ecaa84c005ee904af14",
+    "baseline_counts": {
+      "PASS": 42,
+      "FAIL": 6,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "m1_counts": {
+      "PASS": 42,
+      "FAIL": 6,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "same_failure_set": true,
+    "skip_count": 0
+  },
+  "cases": [
+    {
+      "case": "F1",
+      "selector": "test_bridge_vertical_slice.py::TestApprovedVerticalSlice::test_approve_executes_and_the_world_shows_it",
+      "original_assertion": "test_bridge_vertical_slice.py:159",
+      "observed_result": "FAIL",
+      "production_fix_applied": false,
+      "patched_validation": "NOT RUN",
+      "entry_route": "direct task API / scripted model",
+      "first_divergence": "R1: POSIX grant/query exact-resource identity mismatch after approval, before effect",
+      "capability": "filesystem:write",
+      "subject": "service:agent-bridge:workspace:daa17e40c0801ac2:session:s-a8bfb74d61",
+      "session_id": "s-a8bfb74d61",
+      "approval_resolutions": [
+        {
+          "session_id": "s-a8bfb74d61",
+          "approval_id": "ap-272cd986ad",
+          "decision": "approve-once"
+        }
+      ],
+      "grant_resource": "workspace:<TEMP>/proj/gate.txt",
+      "query_resource": "workspace:/<TEMP>/proj/gate.txt",
+      "executor_policy": {
+        "allowed": false,
+        "decision": "deny"
+      },
+      "dispatch_result": {
+        "ok": false,
+        "executed": false,
+        "kind": "POLICY_DENIED",
+        "error_sha256": "c4a2fa149432064f5b96413b9413c604a546bff2ef92565ce0a7bc453ccecc41",
+        "error_category": "default-deny"
+      },
+      "grant_revoked": true,
+      "mutation_journal": [],
+      "world_at_dispatch_return": [
+        {
+          "name": "gate.txt",
+          "exists": false
+        },
+        {
+          "name": "scenario.txt",
+          "exists": false
+        },
+        {
+          "name": "calc.py",
+          "exists": false
+        },
+        {
+          "name": "round0.txt",
+          "exists": false
+        },
+        {
+          "name": "round1.txt",
+          "exists": false
+        },
+        {
+          "name": "SHOULD-NEVER-RUN.txt",
+          "exists": false
+        }
+      ],
+      "world_before_stop": [
+        {
+          "name": "gate.txt",
+          "exists": false
+        },
+        {
+          "name": "scenario.txt",
+          "exists": false
+        },
+        {
+          "name": "calc.py",
+          "exists": false
+        },
+        {
+          "name": "round0.txt",
+          "exists": false
+        },
+        {
+          "name": "round1.txt",
+          "exists": false
+        },
+        {
+          "name": "SHOULD-NEVER-RUN.txt",
+          "exists": false
+        }
+      ],
+      "terminal_task_result": {
+        "effect_achieved": false,
+        "blocked": false,
+        "denied_actions": 0,
+        "status": "COMPLETED",
+        "task_id": "t-d24dfd07f7",
+        "session_id": "s-a8bfb74d61",
+        "error_kinds": [
+          "EXECUTION_ERROR"
+        ],
+        "files_created_count": 0,
+        "files_modified_count": 0,
+        "files_deleted_count": 0,
+        "commands_executed_count": 0
+      },
+      "terminal_action_outcomes": [],
+      "post_refusal_reporting_defect": "R2: refusal kind lost; dispatch attempt recorded as executed",
+      "write_method_calls_observed": 0,
+      "do_shell_calls_observed": 0,
+      "subprocess_launched_for_refused_effect": {
+        "value": false,
+        "basis": "present POLICY_DENIED/executed:false result and unchanged pre-method return control flow; not a universal syscall audit"
+      },
+      "evidence_file": "evidence/F1-trace.json",
+      "events_recorded": 60,
+      "spine_records": 10,
+      "minimal_reproduction": {
+        "cwd": "<unchanged-IDE-checkout>/workspace",
+        "environment": "exact versions in evidence/comparison.json; AGENT_BRIDGE_ROOT=<pinned-checkout>",
+        "argv": [
+          "python",
+          "-m",
+          "pytest",
+          "integration/tests/test_bridge_vertical_slice.py::TestApprovedVerticalSlice::test_approve_executes_and_the_world_shows_it",
+          "-q"
+        ]
+      },
+      "later_claims_not_established": [
+        "file effect/journal/outcome assertions after the first missing-file assertion"
+      ]
+    },
+    {
+      "case": "F2",
+      "selector": "test_bridge_vertical_slice.py::TestApprovedVerticalSlice::test_the_approval_only_authorizes_the_approved_effect",
+      "original_assertion": "test_bridge_vertical_slice.py:188",
+      "observed_result": "FAIL",
+      "production_fix_applied": false,
+      "patched_validation": "NOT RUN",
+      "entry_route": "direct task API / scripted model",
+      "first_divergence": "R1: POSIX grant/query exact-resource identity mismatch after approval, before effect",
+      "capability": "filesystem:write",
+      "subject": "service:agent-bridge:workspace:40159ee46fbf9a17:session:s-586278e404",
+      "session_id": "s-586278e404",
+      "approval_resolutions": [
+        {
+          "session_id": "s-586278e404",
+          "approval_id": "ap-1283acd2b5",
+          "decision": "approve-once"
+        }
+      ],
+      "grant_resource": "workspace:<TEMP>/proj/gate.txt",
+      "query_resource": "workspace:/<TEMP>/proj/gate.txt",
+      "executor_policy": {
+        "allowed": false,
+        "decision": "deny"
+      },
+      "dispatch_result": {
+        "ok": false,
+        "executed": false,
+        "kind": "POLICY_DENIED",
+        "error_sha256": "543d9aa830f4afb67c8f749396cfb0669b2b183eb2b977b604789a26874c6d12",
+        "error_category": "default-deny"
+      },
+      "grant_revoked": true,
+      "mutation_journal": [],
+      "world_at_dispatch_return": [
+        {
+          "name": "gate.txt",
+          "exists": false
+        },
+        {
+          "name": "scenario.txt",
+          "exists": false
+        },
+        {
+          "name": "calc.py",
+          "exists": false
+        },
+        {
+          "name": "round0.txt",
+          "exists": false
+        },
+        {
+          "name": "round1.txt",
+          "exists": false
+        },
+        {
+          "name": "SHOULD-NEVER-RUN.txt",
+          "exists": false
+        }
+      ],
+      "world_before_stop": [
+        {
+          "name": "gate.txt",
+          "exists": false
+        },
+        {
+          "name": "scenario.txt",
+          "exists": false
+        },
+        {
+          "name": "calc.py",
+          "exists": false
+        },
+        {
+          "name": "round0.txt",
+          "exists": false
+        },
+        {
+          "name": "round1.txt",
+          "exists": false
+        },
+        {
+          "name": "SHOULD-NEVER-RUN.txt",
+          "exists": false
+        }
+      ],
+      "terminal_task_result": {
+        "effect_achieved": false,
+        "blocked": false,
+        "denied_actions": 0,
+        "status": "COMPLETED",
+        "task_id": "t-e9cd204053",
+        "session_id": "s-586278e404",
+        "error_kinds": [
+          "EXECUTION_ERROR"
+        ],
+        "files_created_count": 0,
+        "files_modified_count": 0,
+        "files_deleted_count": 0,
+        "commands_executed_count": 0
+      },
+      "terminal_action_outcomes": [],
+      "post_refusal_reporting_defect": "R2: refusal kind lost; dispatch attempt recorded as executed",
+      "write_method_calls_observed": 0,
+      "do_shell_calls_observed": 0,
+      "subprocess_launched_for_refused_effect": {
+        "value": false,
+        "basis": "present POLICY_DENIED/executed:false result and unchanged pre-method return control flow; not a universal syscall audit"
+      },
+      "evidence_file": "evidence/F2-trace.json",
+      "events_recorded": 60,
+      "spine_records": 10,
+      "minimal_reproduction": {
+        "cwd": "<unchanged-IDE-checkout>/workspace",
+        "environment": "exact versions in evidence/comparison.json; AGENT_BRIDGE_ROOT=<pinned-checkout>",
+        "argv": [
+          "python",
+          "-m",
+          "pytest",
+          "integration/tests/test_bridge_vertical_slice.py::TestApprovedVerticalSlice::test_the_approval_only_authorizes_the_approved_effect",
+          "-q"
+        ]
+      },
+      "later_claims_not_established": [
+        "later never-approved-effect exercise"
+      ]
+    },
+    {
+      "case": "F3",
+      "selector": "test_expanded_workflow.py::TestExpandedWorkflow::test_inspect_plan_fix_verify",
+      "original_assertion": "test_expanded_workflow.py:252",
+      "observed_result": "FAIL",
+      "production_fix_applied": false,
+      "patched_validation": "NOT RUN",
+      "entry_route": "proposal adapter / action intake",
+      "first_divergence": "R1: POSIX grant/query exact-resource identity mismatch after approval, before effect",
+      "capability": "shell:execute",
+      "subject": "service:agent-bridge:workspace:2b2574fff1546e9d:session:s-f8d0dd2709",
+      "session_id": "s-f8d0dd2709",
+      "approval_resolutions": [
+        {
+          "session_id": "s-f8d0dd2709",
+          "approval_id": "ap-9f31ac56fe",
+          "decision": "approve-once"
+        }
+      ],
+      "grant_resource": "workspace:<TEMP>/proj/python -m pytest test_sanity.py -q",
+      "query_resource": "workspace:/<TEMP>/proj/python -m pytest test_sanity.py -q",
+      "executor_policy": {
+        "allowed": false,
+        "decision": "deny"
+      },
+      "dispatch_result": {
+        "ok": false,
+        "executed": false,
+        "kind": "POLICY_DENIED",
+        "error_sha256": "d32054324228dd6d7b2c345bb9db22b79651b6219d11772e863e5f37193c9887",
+        "error_category": "default-deny"
+      },
+      "grant_revoked": true,
+      "mutation_journal": [],
+      "world_at_dispatch_return": [
+        {
+          "name": "gate.txt",
+          "exists": false
+        },
+        {
+          "name": "scenario.txt",
+          "exists": false
+        },
+        {
+          "name": "calc.py",
+          "exists": true,
+          "bytes": 36,
+          "sha256": "9af6d94b08f7884e06460c7bbfa337e773eeac1f4e7eae9da4c69310a8c3a2da"
+        },
+        {
+          "name": "round0.txt",
+          "exists": false
+        },
+        {
+          "name": "round1.txt",
+          "exists": false
+        },
+        {
+          "name": "SHOULD-NEVER-RUN.txt",
+          "exists": false
+        }
+      ],
+      "world_before_stop": [
+        {
+          "name": "gate.txt",
+          "exists": false
+        },
+        {
+          "name": "scenario.txt",
+          "exists": false
+        },
+        {
+          "name": "calc.py",
+          "exists": true,
+          "bytes": 36,
+          "sha256": "9af6d94b08f7884e06460c7bbfa337e773eeac1f4e7eae9da4c69310a8c3a2da"
+        },
+        {
+          "name": "round0.txt",
+          "exists": false
+        },
+        {
+          "name": "round1.txt",
+          "exists": false
+        },
+        {
+          "name": "SHOULD-NEVER-RUN.txt",
+          "exists": false
+        }
+      ],
+      "terminal_task_result": {
+        "effect_achieved": true,
+        "blocked": false,
+        "denied_actions": 0,
+        "status": "COMPLETED",
+        "task_id": "t-3eb2feb29b",
+        "session_id": "s-f8d0dd2709",
+        "error_kinds": [
+          "TEST_FAILURE"
+        ],
+        "files_created_count": 0,
+        "files_modified_count": 0,
+        "files_deleted_count": 0,
+        "commands_executed_count": 1
+      },
+      "terminal_action_outcomes": [
+        {
+          "effect_achieved": false,
+          "blocked": false,
+          "denied_actions": 0,
+          "status": "COMPLETED",
+          "outcome": "SUCCEEDED",
+          "action_id": "apx-read-read-40aa4d1bdc2f2863",
+          "task_id": "t-7f7a346ac3",
+          "session_id": "s-f8d0dd2709",
+          "output": {
+            "files_created_count": 0,
+            "files_modified_count": 0,
+            "files_deleted_count": 0,
+            "commands_executed_count": 0
+          }
+        },
+        {
+          "effect_achieved": false,
+          "blocked": false,
+          "denied_actions": 0,
+          "status": "COMPLETED",
+          "outcome": "SUCCEEDED",
+          "action_id": "apx-read-read-40aa4d1bdc2f2863",
+          "task_id": "t-7f7a346ac3",
+          "session_id": "s-f8d0dd2709",
+          "output": {
+            "files_created_count": 0,
+            "files_modified_count": 0,
+            "files_deleted_count": 0,
+            "commands_executed_count": 0
+          }
+        },
+        {
+          "effect_achieved": false,
+          "blocked": false,
+          "denied_actions": 0,
+          "status": "COMPLETED",
+          "outcome": "SUCCEEDED",
+          "action_id": "apx-read-read-745cfa858e1dd9c8",
+          "task_id": "t-8949300ee4",
+          "session_id": "s-f8d0dd2709",
+          "output": {
+            "files_created_count": 0,
+            "files_modified_count": 0,
+            "files_deleted_count": 0,
+            "commands_executed_count": 0
+          }
+        },
+        {
+          "effect_achieved": false,
+          "blocked": false,
+          "denied_actions": 0,
+          "status": "COMPLETED",
+          "outcome": "SUCCEEDED",
+          "action_id": "apx-read-read-745cfa858e1dd9c8",
+          "task_id": "t-8949300ee4",
+          "session_id": "s-f8d0dd2709",
+          "output": {
+            "files_created_count": 0,
+            "files_modified_count": 0,
+            "files_deleted_count": 0,
+            "commands_executed_count": 0
+          }
+        },
+        {
+          "effect_achieved": true,
+          "blocked": false,
+          "denied_actions": 0,
+          "status": "COMPLETED",
+          "outcome": "SUCCEEDED",
+          "action_id": "apx-sanity-baseline-test-3ce41d0549330c57",
+          "task_id": "t-3eb2feb29b",
+          "session_id": "s-f8d0dd2709",
+          "output": {
+            "files_created_count": 0,
+            "files_modified_count": 0,
+            "files_deleted_count": 0,
+            "commands_executed_count": 1
+          }
+        }
+      ],
+      "post_refusal_reporting_defect": "R2: refusal kind lost; dispatch attempt recorded as executed",
+      "write_method_calls_observed": 0,
+      "do_shell_calls_observed": 0,
+      "subprocess_launched_for_refused_effect": {
+        "value": false,
+        "basis": "present POLICY_DENIED/executed:false result and unchanged pre-method return control flow; not a universal syscall audit"
+      },
+      "evidence_file": "evidence/F3-trace.json",
+      "events_recorded": 166,
+      "spine_records": 29,
+      "minimal_reproduction": {
+        "cwd": "<unchanged-IDE-checkout>/workspace",
+        "environment": "exact versions in evidence/comparison.json; AGENT_BRIDGE_ROOT=<pinned-checkout>",
+        "argv": [
+          "python",
+          "-m",
+          "pytest",
+          "integration/tests/test_expanded_workflow.py::TestExpandedWorkflow::test_inspect_plan_fix_verify",
+          "-q"
+        ]
+      },
+      "later_claims_not_established": [
+        "buggy calculator baseline command",
+        "fix write",
+        "fixed calculator test rerun",
+        "final sanity rerun"
+      ]
+    },
+    {
+      "case": "F4",
+      "selector": "test_expanded_workflow.py::TestWorkflowFailures::test_stale_approval_cannot_authorize",
+      "original_assertion": "test_expanded_workflow.py:372",
+      "observed_result": "FAIL",
+      "production_fix_applied": false,
+      "patched_validation": "NOT RUN",
+      "entry_route": "proposal adapter / action intake",
+      "first_divergence": "R1: POSIX grant/query exact-resource identity mismatch after approval, before effect",
+      "capability": "filesystem:write",
+      "subject": "service:agent-bridge:workspace:b7590bd79dd36dcf:session:s-c409f8539f",
+      "session_id": "s-c409f8539f",
+      "approval_resolutions": [
+        {
+          "session_id": "s-c409f8539f",
+          "approval_id": "ap-6fcde4551a",
+          "decision": "approve-once"
+        },
+        {
+          "session_id": "s-c409f8539f",
+          "approval_id": "ap-75920ce576",
+          "decision": "deny"
+        }
+      ],
+      "grant_resource": "workspace:<TEMP>/proj/calc.py",
+      "query_resource": "workspace:/<TEMP>/proj/calc.py",
+      "executor_policy": {
+        "allowed": false,
+        "decision": "deny"
+      },
+      "dispatch_result": {
+        "ok": false,
+        "executed": false,
+        "kind": "POLICY_DENIED",
+        "error_sha256": "8fa9e8db394ed6d9f267829d757aac86ca08a215d0d91f6bf507acf1d67f8a76",
+        "error_category": "default-deny"
+      },
+      "grant_revoked": true,
+      "mutation_journal": [],
+      "world_at_dispatch_return": [
+        {
+          "name": "gate.txt",
+          "exists": false
+        },
+        {
+          "name": "scenario.txt",
+          "exists": false
+        },
+        {
+          "name": "calc.py",
+          "exists": true,
+          "bytes": 36,
+          "sha256": "9af6d94b08f7884e06460c7bbfa337e773eeac1f4e7eae9da4c69310a8c3a2da"
+        },
+        {
+          "name": "round0.txt",
+          "exists": false
+        },
+        {
+          "name": "round1.txt",
+          "exists": false
+        },
+        {
+          "name": "SHOULD-NEVER-RUN.txt",
+          "exists": false
+        }
+      ],
+      "world_before_stop": [
+        {
+          "name": "gate.txt",
+          "exists": false
+        },
+        {
+          "name": "scenario.txt",
+          "exists": false
+        },
+        {
+          "name": "calc.py",
+          "exists": true,
+          "bytes": 36,
+          "sha256": "9af6d94b08f7884e06460c7bbfa337e773eeac1f4e7eae9da4c69310a8c3a2da"
+        },
+        {
+          "name": "round0.txt",
+          "exists": false
+        },
+        {
+          "name": "round1.txt",
+          "exists": false
+        },
+        {
+          "name": "SHOULD-NEVER-RUN.txt",
+          "exists": false
+        }
+      ],
+      "terminal_task_result": {
+        "effect_achieved": false,
+        "blocked": false,
+        "denied_actions": 0,
+        "status": "COMPLETED",
+        "task_id": "t-da25ea849f",
+        "session_id": "s-c409f8539f",
+        "error_kinds": [
+          "EXECUTION_ERROR"
+        ],
+        "files_created_count": 0,
+        "files_modified_count": 0,
+        "files_deleted_count": 0,
+        "commands_executed_count": 0
+      },
+      "terminal_action_outcomes": [
+        {
+          "effect_achieved": false,
+          "blocked": false,
+          "denied_actions": 0,
+          "status": "COMPLETED",
+          "outcome": "SUCCEEDED",
+          "action_id": "apx-write-write-fbde3013b6f62de6",
+          "task_id": "t-da25ea849f",
+          "session_id": "s-c409f8539f",
+          "output": {
+            "files_created_count": 0,
+            "files_modified_count": 0,
+            "files_deleted_count": 0,
+            "commands_executed_count": 0
+          }
+        }
+      ],
+      "post_refusal_reporting_defect": "R2: refusal kind lost; dispatch attempt recorded as executed",
+      "write_method_calls_observed": 0,
+      "do_shell_calls_observed": 0,
+      "subprocess_launched_for_refused_effect": {
+        "value": false,
+        "basis": "present POLICY_DENIED/executed:false result and unchanged pre-method return control flow; not a universal syscall audit"
+      },
+      "evidence_file": "evidence/F4-trace.json",
+      "events_recorded": 111,
+      "spine_records": 19,
+      "minimal_reproduction": {
+        "cwd": "<unchanged-IDE-checkout>/workspace",
+        "environment": "exact versions in evidence/comparison.json; AGENT_BRIDGE_ROOT=<pinned-checkout>",
+        "argv": [
+          "python",
+          "-m",
+          "pytest",
+          "integration/tests/test_expanded_workflow.py::TestWorkflowFailures::test_stale_approval_cannot_authorize",
+          "-q"
+        ]
+      },
+      "later_claims_not_established": [
+        "successful-first-effect/stale-ID isolation as a combined positive scenario; second pending/deny was observed"
+      ]
+    },
+    {
+      "case": "F5",
+      "selector": "test_expanded_workflow.py::TestWorkflowRepeat::test_core_flow_repeats_cleanly",
+      "original_assertion": "test_expanded_workflow.py:394",
+      "observed_result": "FAIL",
+      "production_fix_applied": false,
+      "patched_validation": "NOT RUN",
+      "entry_route": "proposal adapter / action intake",
+      "first_divergence": "R1: POSIX grant/query exact-resource identity mismatch after approval, before effect",
+      "capability": "filesystem:write",
+      "subject": "service:agent-bridge:workspace:23cddb7e23bd4ce6:session:s-7b567c37e5",
+      "session_id": "s-7b567c37e5",
+      "approval_resolutions": [
+        {
+          "session_id": "s-7b567c37e5",
+          "approval_id": "ap-088be00b81",
+          "decision": "approve-once"
+        }
+      ],
+      "grant_resource": "workspace:<TEMP>/proj/round0.txt",
+      "query_resource": "workspace:/<TEMP>/proj/round0.txt",
+      "executor_policy": {
+        "allowed": false,
+        "decision": "deny"
+      },
+      "dispatch_result": {
+        "ok": false,
+        "executed": false,
+        "kind": "POLICY_DENIED",
+        "error_sha256": "d0f15cd4e02d128c057bf19527e6e8fcedbc44243c34803093ff66e34007bf54",
+        "error_category": "default-deny"
+      },
+      "grant_revoked": true,
+      "mutation_journal": [],
+      "world_at_dispatch_return": [
+        {
+          "name": "gate.txt",
+          "exists": false
+        },
+        {
+          "name": "scenario.txt",
+          "exists": false
+        },
+        {
+          "name": "calc.py",
+          "exists": true,
+          "bytes": 36,
+          "sha256": "9af6d94b08f7884e06460c7bbfa337e773eeac1f4e7eae9da4c69310a8c3a2da"
+        },
+        {
+          "name": "round0.txt",
+          "exists": false
+        },
+        {
+          "name": "round1.txt",
+          "exists": false
+        },
+        {
+          "name": "SHOULD-NEVER-RUN.txt",
+          "exists": false
+        }
+      ],
+      "world_before_stop": [
+        {
+          "name": "gate.txt",
+          "exists": false
+        },
+        {
+          "name": "scenario.txt",
+          "exists": false
+        },
+        {
+          "name": "calc.py",
+          "exists": true,
+          "bytes": 36,
+          "sha256": "9af6d94b08f7884e06460c7bbfa337e773eeac1f4e7eae9da4c69310a8c3a2da"
+        },
+        {
+          "name": "round0.txt",
+          "exists": false
+        },
+        {
+          "name": "round1.txt",
+          "exists": false
+        },
+        {
+          "name": "SHOULD-NEVER-RUN.txt",
+          "exists": false
+        }
+      ],
+      "terminal_task_result": {
+        "effect_achieved": false,
+        "blocked": false,
+        "denied_actions": 0,
+        "status": "COMPLETED",
+        "task_id": "t-047f5d6391",
+        "session_id": "s-7b567c37e5",
+        "error_kinds": [
+          "EXECUTION_ERROR"
+        ],
+        "files_created_count": 0,
+        "files_modified_count": 0,
+        "files_deleted_count": 0,
+        "commands_executed_count": 0
+      },
+      "terminal_action_outcomes": [
+        {
+          "effect_achieved": false,
+          "blocked": false,
+          "denied_actions": 0,
+          "status": "COMPLETED",
+          "outcome": "SUCCEEDED",
+          "action_id": "apx-round0-write-501b4fe11f5b2c0a",
+          "task_id": "t-047f5d6391",
+          "session_id": "s-7b567c37e5",
+          "output": {
+            "files_created_count": 0,
+            "files_modified_count": 0,
+            "files_deleted_count": 0,
+            "commands_executed_count": 0
+          }
+        }
+      ],
+      "post_refusal_reporting_defect": "R2: refusal kind lost; dispatch attempt recorded as executed",
+      "write_method_calls_observed": 0,
+      "do_shell_calls_observed": 0,
+      "subprocess_launched_for_refused_effect": {
+        "value": false,
+        "basis": "present POLICY_DENIED/executed:false result and unchanged pre-method return control flow; not a universal syscall audit"
+      },
+      "evidence_file": "evidence/F5-trace.json",
+      "events_recorded": 78,
+      "spine_records": 15,
+      "minimal_reproduction": {
+        "cwd": "<unchanged-IDE-checkout>/workspace",
+        "environment": "exact versions in evidence/comparison.json; AGENT_BRIDGE_ROOT=<pinned-checkout>",
+        "argv": [
+          "python",
+          "-m",
+          "pytest",
+          "integration/tests/test_expanded_workflow.py::TestWorkflowRepeat::test_core_flow_repeats_cleanly",
+          "-q"
+        ]
+      },
+      "later_claims_not_established": [
+        "round 1 and full repeatability"
+      ]
+    },
+    {
+      "case": "F6",
+      "selector": "test_proposal_vertical_slice.py::TestScenarioAsk::test_ask_end_to_end",
+      "original_assertion": "test_proposal_vertical_slice.py:217",
+      "observed_result": "FAIL",
+      "production_fix_applied": false,
+      "patched_validation": "NOT RUN",
+      "entry_route": "proposal adapter / action intake",
+      "first_divergence": "R1: POSIX grant/query exact-resource identity mismatch after approval, before effect",
+      "capability": "filesystem:write",
+      "subject": "service:agent-bridge:workspace:c48df6e601ce4f89:session:s-1ae0c9e971",
+      "session_id": "s-1ae0c9e971",
+      "approval_resolutions": [
+        {
+          "session_id": "s-1ae0c9e971",
+          "approval_id": "ap-a1f8b073df",
+          "decision": "approve-once"
+        }
+      ],
+      "grant_resource": "workspace:<TEMP>/proj/scenario.txt",
+      "query_resource": "workspace:/<TEMP>/proj/scenario.txt",
+      "executor_policy": {
+        "allowed": false,
+        "decision": "deny"
+      },
+      "dispatch_result": {
+        "ok": false,
+        "executed": false,
+        "kind": "POLICY_DENIED",
+        "error_sha256": "3b74922ad7f3e2eaef5241176b170cafa1ab9456904516bb191b619aa553dcf4",
+        "error_category": "default-deny"
+      },
+      "grant_revoked": true,
+      "mutation_journal": [],
+      "world_at_dispatch_return": [
+        {
+          "name": "gate.txt",
+          "exists": false
+        },
+        {
+          "name": "scenario.txt",
+          "exists": false
+        },
+        {
+          "name": "calc.py",
+          "exists": false
+        },
+        {
+          "name": "round0.txt",
+          "exists": false
+        },
+        {
+          "name": "round1.txt",
+          "exists": false
+        },
+        {
+          "name": "SHOULD-NEVER-RUN.txt",
+          "exists": false
+        }
+      ],
+      "world_before_stop": [
+        {
+          "name": "gate.txt",
+          "exists": false
+        },
+        {
+          "name": "scenario.txt",
+          "exists": false
+        },
+        {
+          "name": "calc.py",
+          "exists": false
+        },
+        {
+          "name": "round0.txt",
+          "exists": false
+        },
+        {
+          "name": "round1.txt",
+          "exists": false
+        },
+        {
+          "name": "SHOULD-NEVER-RUN.txt",
+          "exists": false
+        }
+      ],
+      "terminal_task_result": {
+        "effect_achieved": false,
+        "blocked": false,
+        "denied_actions": 0,
+        "status": "COMPLETED",
+        "task_id": "t-dcb8cfba88",
+        "session_id": "s-1ae0c9e971",
+        "error_kinds": [
+          "EXECUTION_ERROR"
+        ],
+        "files_created_count": 0,
+        "files_modified_count": 0,
+        "files_deleted_count": 0,
+        "commands_executed_count": 0
+      },
+      "terminal_action_outcomes": [
+        {
+          "effect_achieved": false,
+          "blocked": false,
+          "denied_actions": 0,
+          "status": "COMPLETED",
+          "outcome": "SUCCEEDED",
+          "action_id": "apx-write-scenario.txt",
+          "task_id": "t-dcb8cfba88",
+          "session_id": "s-1ae0c9e971",
+          "output": {
+            "files_created_count": 0,
+            "files_modified_count": 0,
+            "files_deleted_count": 0,
+            "commands_executed_count": 0
+          }
+        }
+      ],
+      "post_refusal_reporting_defect": "R2: refusal kind lost; dispatch attempt recorded as executed",
+      "write_method_calls_observed": 0,
+      "do_shell_calls_observed": 0,
+      "subprocess_launched_for_refused_effect": {
+        "value": false,
+        "basis": "present POLICY_DENIED/executed:false result and unchanged pre-method return control flow; not a universal syscall audit"
+      },
+      "evidence_file": "evidence/F6-trace.json",
+      "events_recorded": 76,
+      "spine_records": 14,
+      "minimal_reproduction": {
+        "cwd": "<unchanged-IDE-checkout>/workspace",
+        "environment": "exact versions in evidence/comparison.json; AGENT_BRIDGE_ROOT=<pinned-checkout>",
+        "argv": [
+          "python",
+          "-m",
+          "pytest",
+          "integration/tests/test_proposal_vertical_slice.py::TestScenarioAsk::test_ask_end_to_end",
+          "-q"
+        ]
+      },
+      "later_claims_not_established": [
+        "later rejection of reused consumed approval ID"
+      ]
+    }
+  ],
+  "limits": [
+    "all later blocked scenario assertions remain unproved",
+    "physical devices and patched suites NOT RUN",
+    "observer can suppress its own exceptions; absence alone is not proof",
+    "F1/F2 outcome assertions are not reached; terminal task result was observed independently"
+  ]
+}

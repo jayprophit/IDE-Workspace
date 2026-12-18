@@ -1,0 +1,81 @@
+# PROPOSED ONLY: not installed, imported, applied or executed in M1B.
+# Six policy-only regression methods for a separately authorized Bridge fix.
+# These do not stand in for original integration tests or filesystem effects.
+import tempfile
+import unittest
+from pathlib import Path
+import aether_policy_bridge as policy
+
+
+class ProposedM1BResourceContract(unittest.TestCase):
+    def setUp(self):
+        policy.reset_policy_engine()
+        self.temp = tempfile.TemporaryDirectory(prefix='m1b_policy_')
+        self.ws = Path(self.temp.name) / 'proj'
+        self.ws.mkdir()
+        self.sid = 'm1b-policy-session-a'
+
+    def tearDown(self):
+        policy.reset_policy_engine()
+        self.temp.cleanup()
+
+    def allowed(self, capability, resource, sid=None, workspace=None):
+        ws = self.ws if workspace is None else workspace
+        return policy.evaluate_capability_request(
+            subject=policy.workspace_subject(str(ws), sid or self.sid),
+            capability=capability,
+            resource=f'workspace:{ws.resolve()}/{resource}',
+            context={'network_origin': 'local', 'device_trust': 100},
+        )['allowed']
+
+    def grant(self, action, resource):
+        return policy.issue_approved_action_grant(
+            self.sid, str(self.ws), action, resource)
+
+    def test_exact_approved_write_matches_executor_query(self):
+        issued = self.grant('write', 'gate.txt')
+        self.assertTrue(issued['granted'])
+        self.assertEqual(issued['resource'],
+                         f'workspace:{self.ws.resolve()}/gate.txt'.replace('\\', '/'))
+        self.assertTrue(self.allowed('filesystem:write', 'gate.txt'))
+
+    def test_exact_approved_test_command_matches_executor_query(self):
+        command = 'python -m pytest test_sanity.py -q'
+        self.assertTrue(self.grant('test', command)['granted'])
+        self.assertTrue(self.allowed('shell:execute', command))
+        self.assertFalse(self.allowed('shell:execute',
+                                     'python -m pytest test_calc.py -q'))
+
+    def test_no_neighbor_capability_session_or_workspace_authority(self):
+        self.assertTrue(self.grant('write', 'gate.txt')['granted'])
+        self.assertTrue(self.allowed('filesystem:write', 'gate.txt'))
+        self.assertFalse(self.allowed('filesystem:write', 'never-approved.txt'))
+        self.assertFalse(self.allowed('filesystem:delete', 'gate.txt'))
+        self.assertFalse(self.allowed('filesystem:write', 'gate.txt',
+                                      sid='m1b-policy-session-b'))
+        self.assertFalse(self.allowed('filesystem:write', 'gate.txt',
+                                      workspace=self.ws.with_name('proj-other')))
+
+    def test_globs_empty_absolute_and_escaping_references_refused(self):
+        for resource in ('', '../outside.txt', '../../outside.txt', '/absolute',
+                         'workspace:/absolute', 'C:/absolute', '*.txt', 'a?b',
+                         '[g]ate.txt', '{one,two}.txt'):
+            with self.subTest(resource=resource):
+                self.assertFalse(self.grant('write', resource)['granted'])
+
+    def test_revocation_removes_only_the_single_action_grant(self):
+        self.assertTrue(self.grant('write', 'gate.txt')['granted'])
+        self.assertTrue(self.grant('write', 'other.txt')['granted'])
+        self.assertTrue(self.allowed('filesystem:write', 'gate.txt'))
+        self.assertTrue(policy.revoke_approved_action_grant(
+            self.sid, str(self.ws), 'write', 'gate.txt'))
+        self.assertFalse(self.allowed('filesystem:write', 'gate.txt'))
+        self.assertTrue(self.allowed('filesystem:write', 'other.txt'))
+        self.assertFalse(policy.revoke_approved_action_grant(
+            self.sid, str(self.ws), 'write', 'gate.txt'))
+
+    def test_lexical_aliases_name_one_effect_not_a_neighbor(self):
+        self.assertTrue(self.grant('write', 'sub/../gate.txt')['granted'])
+        self.assertTrue(self.allowed('filesystem:write', 'gate.txt'))
+        self.assertTrue(self.allowed('filesystem:write', 'sub/../gate.txt'))
+        self.assertFalse(self.allowed('filesystem:write', '../proj-other/gate.txt'))
