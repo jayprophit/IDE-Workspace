@@ -2,6 +2,7 @@
   "name": "aetherius-ide",
   "private": true,
   "version": "0.1.0",
+  "license": "AGPL-3.0-or-later",
   "type": "module",
   "scripts": {
     "dev": "vite --port 5199 --host 127.0.0.1 --strictPort",

@@ -1,5 +1,8 @@
 # Aetherius IDE
 
+> **AI assistance disclosure:** This project was built with the assistance of AI coding assistants under the direction and review of Jonathan Powell. AI tools are not authors or copyright holders. See [AI_ASSISTANCE.md](AI_ASSISTANCE.md) and [LICENSE](LICENSE) for details.
+
+
 The interface to the Aetherius OS stack. It runs on top of two services
 that have to be up first:
 
@@ -78,3 +81,11 @@ The IDE reports what it can actually see. It does not synthesise a
 connected backend, a selected model, a running agent or a passing
 verification. A field reading "no agent connected" means there is no
 agent connected, not that the interface failed to look.
+
+## Licence
+
+First-party code and documentation in this repository are licensed under the
+GNU Affero General Public License, version 3 or any later version
+(`AGPL-3.0-or-later`). See [LICENSE](LICENSE). Third-party components and
+dependencies remain under their own licences. The Aetherius estate multi-licence
+model is described in [Aetherius-OS LICENSING.md](https://github.com/jayprophit/Aetherius-OS/blob/master/LICENSING.md).
