@@ -1,0 +1,59 @@
+name: Deploy IDE web app (GitHub Pages)
+
+# Publishes the Aetherius IDE web shell at
+#   https://jayprophit.github.io/IDE-Workspace/
+# The static shell is an interface only: it reports "backend: disconnected"
+# until it reaches a running Agent-Bridge (honest states, no faked backend).
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: workspace/app
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: workspace/app/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Build IDE shell for the Pages sub-path
+        env:
+          AETHERIUS_WEB_BASE: /${{ github.event.repository.name }}/
+        run: npm run build
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: workspace/app/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

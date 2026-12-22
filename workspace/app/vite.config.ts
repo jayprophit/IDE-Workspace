@@ -53,6 +53,9 @@ const supervisorProxy = {
 };
 
 export default defineConfig({
+  // Sub-path hosting (e.g. GitHub Pages at /IDE-Workspace/) sets this;
+  // local dev, tests and root-hosted builds stay '/'.
+  base: process.env.AETHERIUS_WEB_BASE || '/',
   plugins: [react()],
   server: {
     port: 5199,
