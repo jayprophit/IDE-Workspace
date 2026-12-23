@@ -1,0 +1,12 @@
+# IDE-Workspace — AI handoff TODO list (2026-12-23)
+
+## Role
+- Standalone IDE; also part of Aetherius-OS and Aetherius One. Standalone repo should remain while the standalone product exists.
+
+## Next
+- [ ] Build UI/backend/API integration with Aetherius-OS shell + Aetherius One agent workspace.
+- [ ] Wire shared communication bridge/Agent-Bridge tools; no direct secret/model calls.
+- [ ] Fix outstanding Materials/Studio-style e2e coverage gaps; add cross-device/accessibility/browser tests.
+- [ ] Remove stale artifacts/logs/dumps from repo where safe; keep evidence/provenance.
+- [ ] Implement real backend adapters replacing fixture/mock mode; keep fixture/live labels truthful.
+- [ ] Finish deferred apps UI work from Aetherius-OS `apps/TODO_APPS.md` where IDE hosts app development.
