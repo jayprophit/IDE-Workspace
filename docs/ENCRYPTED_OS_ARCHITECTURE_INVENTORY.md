@@ -1,0 +1,9 @@
+# Encrypted OS — architecture, applications and features inventory (pointer)
+
+This repository is part of the Aetherius ecosystem. The canonical, full copy of the proposed **Encrypted OS — Complete Architecture, Applications and Features Inventory** (reference hardened operating systems, 19-layer encrypted OS architecture, 165 proposed native application IDs ENC-APP-001 to ENC-APP-165, hardware-level security, firmware/bootloader/kernel, cryptographic engine, encryption coverage, key management, identity and authentication, encrypted networking, application isolation and compartmentalisation, settings and security profiles, existing software references, AI encryption and security, blockchain and decentralised security, enterprise security, cross-platform implementation, emerging technologies, frequently overlooked mechanisms, suggested technology stack, the proposed Aetherius Security Core, roadmap and standards) is maintained in Aetherius-OS:
+
+- https://github.com/jayprophit/Aetherius-OS/blob/master/docs/ENCRYPTED_OS_ARCHITECTURE_INVENTORY.md
+
+Section 21 ("Integration into the Aetherius ecosystem") describes the proposed shared **Aetherius Security Core**: a common cryptographic, identity, key/secrets, privacy, policy, device-trust, secure-communication, confidential-computing, audit and recovery foundation reused by Aetherius OS, Aetherius ONE, Genesis, Genesis Model, Agent Bridge, IDE Workspace, Pi-Agent, Codex and Material Atlas Tablet Codex instead of per-project encryption engines.
+
+Note: the inventory is a proposed reference architecture, not an audit of this repository or a claim that these capabilities are implemented. ENC-APP-001 to ENC-APP-165 are proposed inventory identifiers, not permanent requirement IDs; check them against existing requirements registries before assigning.
