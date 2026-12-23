@@ -1,0 +1,12 @@
+# Genesis — AI / Robot Laws, Humanity Protection & Safety Protocols (pointer)
+
+Absorbed ChatGPT conversation **"Robot Laws Summary"** (project genesis): AI-builder prompts (safety protocols; Asimov's Four Laws incl. Zeroth Law + modern protocols), and the compiled **"AI Humanity Protection Laws & Protocols — Chat Handoff"** (13 sections): Asimov's Three + Zeroth Laws as conceptual foundations; modern principles (transparency, accountability, privacy, fairness/bias); human oversight levels; fail-safe mechanisms; security controls; ethical/safety auditing; the Zeroth-Law problem and constraints (human rights, proportionality, necessity, uncertainty, authorisation, oversight, due process, conservative interpretation; "protect humanity" ≠ unlimited authority); the **proposed modern law stack Laws 0–20** (Humanity Protection; Human Protection; Human Rights & Agency; Authorized Human Control; Safe Self-Preservation; Truthfulness & Epistemic Integrity; Privacy & Data Sovereignty; Security; Transparency & Traceability; Accountability; Fairness; Least Privilege; Reversibility; Safe Failure; Human Override; No Override Resistance; Auditability; Continuous Safety Evaluation; Controlled Self-Modification; Capability Containment; Controlled Replication); "laws are not enough" 12-layer defence-in-depth implementation incl. independent safety monitor; **Intelligence ≠ Authority** principles (knowledge ≠ permission, capability ≠ authorization, autonomy ≠ sovereignty, self-awareness claims ≠ legal authority, self-preservation ≠ right to resist authorised shutdown); next-task list for an implementable AI Constitution / safety-law framework (Markdown, JSON/YAML policies, policy-engine rules, permission matrices, agent manifests, API authorization, code modules, test suites, safety tests, threat models, audit schemas, emergency-state machines).
+
+Canonical copies:
+
+- https://github.com/jayprophit/Aetherius-OS/blob/master/docs/GENESIS_AI_LAWS_AND_HUMANITY_PROTECTION_CONVERSATION_2026-12-23.md
+- https://github.com/jayprophit/Aetherius-OS/blob/master/docs/GENESIS_AI_LAWS_AND_HUMANITY_PROTECTION_HANDOFF.md
+- https://github.com/jayprophit/Genesis/blob/main/docs/GENESIS_AI_LAWS_AND_HUMANITY_PROTECTION_CONVERSATION_2026-12-23.md
+- https://github.com/jayprophit/Genesis/blob/main/docs/GENESIS_AI_LAWS_AND_HUMANITY_PROTECTION_HANDOFF.md
+
+Registered as AC-20 in `docs/ABSORBED_CHATS_REGISTRY.md` (Aetherius-OS). Proposals only; Asimov's laws are fictional literary concepts, not sufficient engineering specifications.
