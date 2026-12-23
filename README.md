@@ -1,5 +1,8 @@
 # Aetherius IDE
 
+> **Part of Aetherius One and Aetherius OS:** the IDE is being absorbed into **Aetherius_One** (agent/workspace UX) and **Aetherius-OS** (host shell integration). Until the merge is verified, this repository remains the working source. See the [estate structure](https://github.com/jayprophit/Aetherius-OS/blob/master/docs/ESTATE-STRUCTURE.md).
+
+
 > **AI assistance disclosure:** This project was built with the assistance of AI coding assistants under the direction and review of Jonathan Powell. AI tools are not authors or copyright holders. See [AI_ASSISTANCE.md](AI_ASSISTANCE.md) and [LICENSE](LICENSE) for details.
 
 
