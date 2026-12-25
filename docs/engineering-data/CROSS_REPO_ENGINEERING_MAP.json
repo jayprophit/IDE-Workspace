@@ -1,0 +1,813 @@
+{
+  "schema": "cross-repo-engineering-map/v1",
+  "policy_id": "POL-XREPO-0001",
+  "repository": "jayprophit/IDE-Workspace",
+  "responsibility": "development environment, debugging and engineering interfaces",
+  "authoritative_sources": {
+    "repository": "jayprophit/Pi-Agent",
+    "revision": "04707f8bd622d70bab4a4d89075293cd04b96e69",
+    "requirements_path": "registry/REQUIREMENT_CROSSWALK.json",
+    "research_path": "registry/RESEARCH_CANDIDATES.json"
+  },
+  "requirements": [
+    {
+      "requirement_id": "INF-160",
+      "name": "Universal harness API",
+      "registry_status": "proposed",
+      "reviewed_source_revision": null,
+      "known_limitations": [],
+      "outstanding_blockers": [],
+      "implementation_status": "not_implemented_in_this_propagation"
+    },
+    {
+      "requirement_id": "INF-163",
+      "name": "Visual agent organisation builder",
+      "registry_status": "proposed",
+      "reviewed_source_revision": null,
+      "known_limitations": [],
+      "outstanding_blockers": [],
+      "implementation_status": "not_implemented_in_this_propagation"
+    }
+  ],
+  "research_candidates": [
+    {
+      "id": "RE-001",
+      "name": "Automatic file identification",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-002",
+      "name": "File format classification",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-003",
+      "name": "CPU architecture detection",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-004",
+      "name": "Compiler identification",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-005",
+      "name": "Executable metadata extraction",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-006",
+      "name": "Binary structure analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-007",
+      "name": "Hexadecimal inspection",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-008",
+      "name": "String extraction",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-009",
+      "name": "Symbol extraction",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-010",
+      "name": "Disassembly",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-011",
+      "name": "Decompilation",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-012",
+      "name": "Intermediate representation generation",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-013",
+      "name": "Static analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-014",
+      "name": "Dynamic analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-015",
+      "name": "Symbolic execution",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-016",
+      "name": "Control-flow graph generation",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-017",
+      "name": "Data-flow analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-018",
+      "name": "Function dependency mapping",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-019",
+      "name": "Software architecture reconstruction",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-020",
+      "name": "API identification",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-021",
+      "name": "ABI compatibility analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-022",
+      "name": "Library dependency identification",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-023",
+      "name": "Source-code indexing",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-024",
+      "name": "Abstract syntax tree analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-025",
+      "name": "Software knowledge graph generation",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-026",
+      "name": "Automated technical documentation",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-027",
+      "name": "Legacy software modernisation",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-028",
+      "name": "Binary version comparison",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-029",
+      "name": "Software regression analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-030",
+      "name": "Runtime instrumentation",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-031",
+      "name": "Memory analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-032",
+      "name": "CPU register inspection",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-033",
+      "name": "System call tracing",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-034",
+      "name": "Kernel debugging",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-035",
+      "name": "Performance profiling",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-036",
+      "name": "Resource utilisation analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-037",
+      "name": "Firmware identification",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-038",
+      "name": "Firmware structure analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-039",
+      "name": "Bootloader analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-040",
+      "name": "UEFI analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-041",
+      "name": "Embedded system emulation",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-042",
+      "name": "Hardware architecture modelling",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-043",
+      "name": "Hardware interface identification",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-044",
+      "name": "Electronic signal analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-045",
+      "name": "Protocol documentation",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-046",
+      "name": "Network traffic analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-047",
+      "name": "Android application analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-048",
+      "name": ".NET assembly analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-049",
+      "name": "WebAssembly analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-050",
+      "name": "Cross-platform compatibility analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-051",
+      "name": "Binary vulnerability detection",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-052",
+      "name": "Memory safety assessment",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-053",
+      "name": "Defensive malware classification",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-054",
+      "name": "Software supply-chain assessment",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-055",
+      "name": "Dependency vulnerability detection",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-056",
+      "name": "Software bill of materials",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-057",
+      "name": "Licence compatibility analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-058",
+      "name": "Intellectual property compliance",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-059",
+      "name": "Automated fuzz testing",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-060",
+      "name": "Formal verification",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-061",
+      "name": "Isolated analysis environments",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-062",
+      "name": "Analysis permission enforcement",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-063",
+      "name": "Artifact provenance tracking",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-064",
+      "name": "Evidence integrity verification",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-065",
+      "name": "Reproducible analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-066",
+      "name": "AI-assisted code understanding",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-067",
+      "name": "AI-assisted architecture reconstruction",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-068",
+      "name": "Predictive execution modelling",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-069",
+      "name": "Automated tool selection",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "RE-070",
+      "name": "Independent functional verification",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-001",
+      "name": "Agent harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-002",
+      "name": "LLM harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-003",
+      "name": "JEPA harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-004",
+      "name": "Training harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-005",
+      "name": "Inference harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-006",
+      "name": "Software harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-007",
+      "name": "Kernel harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-008",
+      "name": "Driver harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-009",
+      "name": "Binary harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-010",
+      "name": "Ternary harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-011",
+      "name": "Quantum harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-012",
+      "name": "Qutrit harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-013",
+      "name": "Hybrid computing harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-014",
+      "name": "Reverse engineering harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-015",
+      "name": "Hardware harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-016",
+      "name": "Firmware harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-017",
+      "name": "Simulation harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-018",
+      "name": "Digital twin harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-019",
+      "name": "Robotics harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-020",
+      "name": "IoT harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-021",
+      "name": "Computer-use harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-022",
+      "name": "Security harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-023",
+      "name": "Fuzzing harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-024",
+      "name": "Formal verification harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-025",
+      "name": "Performance harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-026",
+      "name": "Energy harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-027",
+      "name": "Distributed systems harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-028",
+      "name": "Cloud harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-029",
+      "name": "Integration harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-030",
+      "name": "Regression harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-031",
+      "name": "Scientific harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-032",
+      "name": "Data harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-033",
+      "name": "API harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-034",
+      "name": "UI harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-035",
+      "name": "Accessibility harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-036",
+      "name": "Deployment harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-037",
+      "name": "Recovery harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-038",
+      "name": "Compliance harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-039",
+      "name": "Evidence harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    },
+    {
+      "id": "AUEH-040",
+      "name": "Independent verification harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false
+    }
+  ],
+  "dependencies": [
+    "jayprophit/Agent-Bridge",
+    "jayprophit/Pi-Agent"
+  ],
+  "implementation_status": "not_implemented_by_mapping_batch",
+  "integration_status": "not_qualified",
+  "production_readiness": "not_qualified",
+  "requirement_count": 2,
+  "research_candidate_count": 110
+}
